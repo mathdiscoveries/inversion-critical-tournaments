@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Inversion-Critical Tournaments: Exact m_3 = 10, Explicit All-k Upper Bound, Odd-k m_k >= 5(k - 1), and Non-Overfull T_13"
+  description: >-
+    The inversion number inv(T) of a finite tournament T is the minimum number of vertex-subset reversals making T acyclic, and m_k is the maximum order of a k-inversion-critical tournament. This Lean 4 + Mathlib formalization proves the explicit all-k sandwich 3k <= m_k <= 2^(k - 1 + 3*4^(k - 1)) + 1 via a 2^(k + 3*4^k)-state NFA for the word language L_k, certifies m_1 = 3 and the L_1 minimal DFA giving m_2 = 6 unconditionally, and verifies the 10-vertex 3-critical tournament T_10 with all structural invariants. It proves bounded and global equivalences for the one-vertex deletion conjecture, bridges any L_k minimal-non-word census bound (giving m_3 = 10 and inv <= 4 deletion drop <= 1 under the external L_2 census), eliminates decycling-matrix search algebraically over F_2 to prove m_k >= 5(k - 1) for all odd k >= 3 via [T_10]_j, and certifies non-overfull 4-critical T_13 giving m_4 >= 13 and m_k >= 3k + 1 for k >= 4. Companion paper and verification archive: https://mathdiscoveries.org/results/inversion-critical-tournaments
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.FL"]
+  msc2020: ["05C20", "05C35", "05C75", "68Q45", "68V20"]
+
+sources:
+  - title: "Inversion-Critical Tournaments: Exact m_3 = 10, Doubly-Exponential All-k Upper Bounds, Odd-k Lower Bounds m_k >= 5(k - 1), and Non-Overfull T_13 (m_4 >= 13)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/inversion-critical-tournaments"
+    type: paper
+    location: "https://mathdiscoveries.org/results/inversion-critical-tournaments"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them (6 of 8 main results unconditionally in pure-kernel Lean 4 and 2 of 8 L_2-census results as explicit parameterized bridges). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Proves 6 of 8 main results unconditionally in Lean and formalizes both L_2-census-dependent main results as explicit parameterized bridges."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud and local machines"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None for the 6 unconditional main results and the general census-bridge theorems; the concrete L_2 minimal-DFA census at k = 2 (CensusBound 2 9: 18,237 minimal DFA states, 161,956 minimal non-words) is passed explicitly as a theorem hypothesis rather than re-executed inside the Lean kernel."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via InversionCriticalM3/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "InversionCriticalM3.Statement"
+  theorems:
+    - name: "isTournament_ofBackArcs"
+      informal: "Every back-arc list defines a valid finite tournament on Fin n."
+    - name: "isTournament_dijoin"
+      informal: "The dijoin T_1 -> T_2 of two tournaments is a tournament."
+    - name: "isTournament_dijoinPow"
+      informal: "The j-fold dijoin [T]_j of a tournament is a tournament."
+    - name: "invLe_add_two_of_isBound"
+      informal: "Every bound of I_k has inversion number at most k + 2."
+    - name: "card_le_of_isBound"
+      informal: "Theorem 1(A): every bound of I_k has at most 2^(k + 3*4^k) + 1 vertices."
+    - name: "isBound_of_isCritical"
+      informal: "Every (k + 1)-inversion-critical tournament is a bound of I_k."
+    - name: "card_le_of_isCritical"
+      informal: "Theorem 1(A): every (k + 1)-inversion-critical tournament has at most 2^(k + 3*4^k) + 1 vertices."
+    - name: "invLe_iff_induced_small"
+      informal: "Theorem 1(A): inv(T) <= k iff every induced subtournament on at most 2^(k + 3*4^k) + 1 vertices has inv <= k."
+    - name: "isCritical_dijoinPow_C3"
+      informal: "Theorem 1(A): the k-fold dijoin [C_3]_k is k-inversion-critical for all k >= 1."
+    - name: "exists_critical_three_mul"
+      informal: "Theorem 1(A): lower bound m_k >= 3k via a k-inversion-critical tournament on 3k vertices (k >= 1)."
+    - name: "exists_bound_three_mul_add_three"
+      informal: "Theorem 1(A): there exists a bound of I_k on 3(k + 1) vertices for all k >= 0."
+    - name: "iso_C3_of_isBound_zero"
+      informal: "Theorem 1(B): every bound of I_0 is isomorphic to C_3."
+    - name: "isCritical_C3"
+      informal: "Theorem 1(B): C_3 is 1-inversion-critical."
+    - name: "maxCritical_one"
+      informal: "Theorem 1(B): m_1 = 3."
+    - name: "maxBound_zero"
+      informal: "Theorem 1(B): maxBoundOrder(0) = 3."
+    - name: "isCritical_V5"
+      informal: "Theorem 1(B): V_5 is 2-inversion-critical."
+    - name: "card_le_six_of_isBound_one"
+      informal: "Theorem 1(B): every bound of I_1 has at most 6 vertices and is 2-inversion-critical."
+    - name: "maxCritical_two"
+      informal: "Theorem 1(B): m_2 = 6."
+    - name: "maxBound_one"
+      informal: "Theorem 1(B): maxBoundOrder(1) = 6."
+    - name: "invLe_zero_iff_induced_le_three"
+      informal: "Theorem 1(B): inv(T) = 0 iff every induced subtournament on at most 3 vertices is acyclic."
+    - name: "invLe_one_iff_induced_le_six"
+      informal: "Theorem 1(B): inv(T) <= 1 iff every induced subtournament on at most 6 vertices has inv <= 1."
+    - name: "censusBound_one"
+      informal: "Theorem 1(B): every minimal non-word of L_1 has length at most 5 and encodes a tournament with inv <= 2."
+    - name: "conj11_invLe_three"
+      informal: "Theorem 1(B): every nonempty finite tournament with inv(T) <= 3 has a vertex v with inv(T - v) >= inv(T) - 1."
+    - name: "isCritical_T10"
+      informal: "Theorem 2(A): T_10 is 3-inversion-critical."
+    - name: "invEq_T10_delete"
+      informal: "Theorem 2(A): every one-vertex deletion of T_10 has inversion number 2."
+    - name: "T10_not_induced_nine"
+      informal: "Theorem 2(A): subtournaments on at most 9 vertices do not decide inv <= 2, witnessed by T_10."
+    - name: "T10_two_copies_V5"
+      informal: "Theorem 2(A): T_10 is the interleaving of two disjoint copies of V_5 on {0,1,2,5,6} and {3,4,7,8,9} with all cross arcs forward."
+    - name: "T10_outDegrees"
+      informal: "Theorem 2(A): the out-degrees of T_10 are [8, 6, 7, 5, 3, 6, 4, 2, 3, 1]."
+    - name: "T10_sortedScores"
+      informal: "Theorem 2(A): the sorted score sequence of T_10 is [1, 2, 3, 3, 4, 5, 6, 6, 7, 8]."
+    - name: "T10_automorphism_trivial"
+      informal: "Theorem 2(A): T_10 has trivial automorphism group."
+    - name: "T10_indecomposable"
+      informal: "Theorem 2(A): T_10 is prime (its only intervals have size <= 1 or 10)."
+    - name: "T10_feedbackArcSet"
+      informal: "Theorem 2(A): the minimum feedback arc set size of T_10 is 6."
+    - name: "census_card_le"
+      informal: "Theorem 2(B) bridge: under CensusBound k b, every bound of I_k has at most b + 1 vertices."
+    - name: "census_isCritical"
+      informal: "Theorem 2(B) bridge: under CensusBound k b, every bound of I_k is (k + 1)-inversion-critical."
+    - name: "census_maxCritical"
+      informal: "Theorem 2(B) bridge: under CensusBound k b, a (k + 1)-critical tournament on b + 1 vertices proves m_(k+1) = b + 1 (giving m_3 = 10 at k = 2, b = 9 with T_10)."
+    - name: "census_maxBound"
+      informal: "Theorem 2(B) bridge: under CensusBound k b, a bound of I_k on b + 1 vertices proves maxBoundOrder(k) = b + 1 (giving maxBoundOrder(2) = 10 at k = 2, b = 9)."
+    - name: "census_invLe_iff_induced"
+      informal: "Theorem 2(B) bridge: under CensusBound k b, inv(T) <= k iff every subtournament on at most b + 1 vertices has inv <= k."
+    - name: "census_invLe_iff_no_critical"
+      informal: "Theorem 2(B) bridge: under CensusBound k b, inv(T) <= k iff T contains no (k + 1)-inversion-critical subtournament."
+    - name: "census_maxCritical_or_pred"
+      informal: "Theorem 2(B) bridge: under CensusBound k b and m_k <= b + 1, max(m_k, m_(k+1)) = b + 1 (giving p(2) = 10 and f_T(2, k_2) = k_2 + 20 at k = 2, b = 9)."
+    - name: "census_conj11"
+      informal: "Theorem 3(B) bridge: under exact bounds below k and CensusBound k b, every nonempty finite tournament with inv(T) <= k + 2 has a vertex deletion lowering inv by at most 1 (giving inv <= 4 at k = 2, b = 9)."
+    - name: "conj11_iff_boundsExact"
+      informal: "Theorem 3(A): bounded equivalence between one-vertex deletion drop <= 1 for inv <= k + 2 and exactness of all bounds of I_j for j <= k."
+    - name: "boundsExact_iff_noCritical"
+      informal: "Theorem 3(A): bounded equivalence between exactness of all bounds of I_j (j <= k) and forbidding only IC_(j+1)."
+    - name: "boundsExact_one"
+      informal: "Theorem 3(A): every bound of I_0 and I_1 is exact."
+    - name: "conj11_all_iff_boundsExact"
+      informal: "Theorem 3(A): global equivalence between one-vertex deletion drop <= 1 for all nonempty finite tournaments and exactness of all bounds of every I_k."
+    - name: "boundsExact_all_iff_noCritical"
+      informal: "Theorem 3(A): global equivalence between exactness of all bounds of every I_k and characterizing every I_k by forbidding IC_(k+1)."
+    - name: "card_le_of_isCritical_or_succ"
+      informal: "Theorem 3(A): every tournament in IC_k U IC_(k+1) has at most 2^(k + 3*4^k) + 1 vertices (bounding p(k) and f_T)."
+    - name: "maxCritical_one_or_two"
+      informal: "Theorem 3(A): the maximum order in IC_1 U IC_2 is 6 (giving p(1) = 6 and f_T(1, k_2) = k_2 + 12)."
+    - name: "T10_tmrEq"
+      informal: "Theorem 2(A)/4: tmr(T_10) = 2."
+    - name: "T10_delete_tmrEq"
+      informal: "Theorem 2(A): every one-vertex deletion of T_10 has tmr(T_10 - v) = 2."
+    - name: "T10_propertyZ"
+      informal: "Theorem 2(A)/4: T_10 has Property Z."
+    - name: "T10_no_bad_decycling"
+      informal: "Proposition 1 / Theorem 2(A): T_10 has no bad decycling matrix (satisfies condition (*))."
+    - name: "invLe_two_of_isBadDecycling"
+      informal: "Proposition 1(1): every tournament with a bad decycling matrix has inv <= 2 (so inv >= 3 implies condition (*) unconditionally)."
+    - name: "exists_isBadDecycling_C3"
+      informal: "Sharpness control: C_3 admits a bad decycling matrix, so condition (*) fails for C_3."
+    - name: "dijoin_tmr_propertyZ"
+      informal: "Theorem 4 (Lemma 2): if tmr(O) = 2, inv(O) > 2, and P has Property Z with tmr(P) = r, then O -> P has tmr = r + 2, Property Z, and inv > r + 2."
+    - name: "tmrEq_dijoinPow_T10"
+      informal: "Theorem 4: tmr([T_10]_j) = 2j for all j >= 1."
+    - name: "propertyZ_dijoinPow_T10"
+      informal: "Theorem 4: [T_10]_j has Property Z for all j >= 1."
+    - name: "isCritical_dijoinPow_T10"
+      informal: "Theorem 4: [T_10]_j is (2j + 1)-inversion-critical for all j >= 1."
+    - name: "invEq_dijoinPow_T10_delete"
+      informal: "Theorem 4: every one-vertex deletion of [T_10]_j has inversion number 2j for all j >= 1."
+    - name: "exists_critical_ten_mul"
+      informal: "Theorem 4: lower bound m_(2j+1) >= 10j (equivalently m_k >= 5(k - 1) for all odd k >= 3)."
+    - name: "exists_bound_ten_mul"
+      informal: "Theorem 4: there exists a bound of I_(2j) on 10j vertices (maxBoundOrder(k) >= 5k for even k >= 2)."
+    - name: "isCritical_dijoinPow_of_tmr_two"
+      informal: "Theorem 4 (general form): for any 3-critical O with tmr(O) = 2 and inv(O - w) = 2 for all w, [O]_j has tmr = 2j, Property Z, is (2j + 1)-critical, and all deletions have inv = 2j."
+    - name: "isCritical_T13"
+      informal: "Theorem 5: T_13 is 4-inversion-critical."
+    - name: "invEq_T13_delete"
+      informal: "Theorem 5: every one-vertex deletion of T_13 has inversion number 3."
+    - name: "T13_tmrEq"
+      informal: "Theorem 5: tmr(T_13) = 4."
+    - name: "T13_restrict_T10"
+      informal: "Theorem 5: T_13 restricted to its first 10 vertices equals T_10."
+    - name: "invEq_dijoin_C3_T13"
+      informal: "Theorem 5: inv(C_3 -> T_13) = 5, showing T_13 is non-overfull."
+    - name: "invEq_dijoin_C3_T10"
+      informal: "Theorem 2(A)/5 contrast: T_10 is overfull, with inv(C_3 -> T_10) = 3."
+    - name: "isCritical_dijoin_T13"
+      informal: "Theorem 5: T_13 -> [C_3]_m is (4 + m)-inversion-critical for all m >= 0."
+    - name: "exists_critical_three_mul_add_one"
+      informal: "Theorem 5: lower bound m_k >= 3k + 1 for all k >= 4 (in particular m_4 >= 13)."
+    - name: "exists_bound_three_mul_add_four"
+      informal: "Theorem 5: there exists a bound of I_k on 3k + 4 vertices for all k >= 3."

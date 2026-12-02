@@ -1,0 +1,548 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.C3",
+      "type": "Fin 3 → Fin 3 → Prop",
+      "value": "InversionCriticalM3.Statement.ofBackArcs 3 [(2, 0)]"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.CensusBound",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (k b : ℕ) =>\n  ∀ (W : List ((Fin k → Bool) × Bool)),\n    InversionCriticalM3.Statement.IsMinNonWord W →\n      W.length ≤ b ∧ InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.wordTournament W) (k + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.InvEq",
+      "type": "{V : Type} → (V → V → Prop) → ℕ → Prop",
+      "value": "fun {V : Type} (T : V → V → Prop) (k : ℕ) =>\n  InversionCriticalM3.Statement.InvLe T k ∧ ∀ j < k, ¬InversionCriticalM3.Statement.InvLe T j"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.InvLe",
+      "type": "{V : Type} → (V → V → Prop) → ℕ → Prop",
+      "value": "fun {V : Type} (T : V → V → Prop) (k : ℕ) =>\n  ∃ (X : Fin k → V → Bool), InversionCriticalM3.Statement.NoCycle (InversionCriticalM3.Statement.reverseAll T X)"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.IsBadDecycling",
+      "type": "{V : Type} → (V → V → Prop) → Matrix V V (ZMod 2) → Prop",
+      "value": "fun {V : Type} (O : V → V → Prop) (A : Matrix V V (ZMod 2)) =>\n  InversionCriticalM3.Statement.IsDecycling O A ∧\n    (∃ (v : V), A v v = 1) ∧\n      ∀ (u w : V),\n        u ≠ w →\n          A u u * A w w + A u w * A w u = 1 → ∃ (a : ZMod 2) (b : ZMod 2), ∀ (x : V), A x x = a * A x u + b * A x w"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.IsBound",
+      "type": "{V : Type} → ℕ → (V → V → Prop) → Prop",
+      "value": "fun {V : Type} (k : ℕ) (T : V → V → Prop) =>\n  ¬InversionCriticalM3.Statement.InvLe T k ∧\n    ∀ (v : V), InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.deleteVertex T v) k"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.IsCritical",
+      "type": "{V : Type} → ℕ → (V → V → Prop) → Prop",
+      "value": "fun {V : Type} (k : ℕ) (T : V → V → Prop) =>\n  InversionCriticalM3.Statement.InvEq T k ∧\n    ∀ (v : V), ∃ j < k, InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.deleteVertex T v) j"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.IsDecycling",
+      "type": "{V : Type} → (V → V → Prop) → Matrix V V (ZMod 2) → Prop",
+      "value": "fun {V : Type} (T : V → V → Prop) (M : Matrix V V (ZMod 2)) =>\n  M.IsSymm ∧ InversionCriticalM3.Statement.NoCycle fun (x y : V) => M x y = 1 ∧ T y x ∨ M x y ≠ 1 ∧ T x y"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.IsMinNonWord",
+      "type": "{k : ℕ} → List ((Fin k → Bool) × Bool) → Prop",
+      "value": "fun {k : ℕ} (W : List ((Fin k → Bool) × Bool)) =>\n  ¬InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.wordTournament W) k ∧\n    ∀ (i : Fin W.length),\n      InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.wordTournament (W.eraseIdx ↑i)) k",
+      "value_typed": "fun {k : ℕ} (W : List ((Fin k → Bool) × Bool)) =>\n  ¬InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.wordTournament W) k ∧\n    ∀ (i : Fin W.length),\n      InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.wordTournament (W.eraseIdx (↑i : ℕ))) k"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.IsTournament",
+      "type": "{V : Type} → (V → V → Prop) → Prop",
+      "value": "fun {V : Type} (T : V → V → Prop) =>\n  (∀ (x : V), ¬T x x) ∧ (∀ (x y : V), T x y → ¬T y x) ∧ ∀ (x y : V), x ≠ y → T x y ∨ T y x"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.NoCycle",
+      "type": "{V : Type} → (V → V → Prop) → Prop",
+      "value": "fun {V : Type} (T : V → V → Prop) => ∀ (x : V), ¬Relation.TransGen T x x"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.PropertyZ",
+      "type": "{V : Type} → [Fintype V] → (V → V → Prop) → Prop",
+      "value": "fun {V : Type} [Fintype V] (T : V → V → Prop) =>\n  ∀ (M : Matrix V V (ZMod 2)),\n    InversionCriticalM3.Statement.IsDecycling T M →\n      (∀ s < M.rank, ¬InversionCriticalM3.Statement.TmrLe T s) → ∀ (v : V), M v v = 0"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.T10",
+      "type": "Fin 10 → Fin 10 → Prop",
+      "value": "InversionCriticalM3.Statement.ofBackArcs 10 [(5, 0), (5, 1), (6, 1), (8, 3), (8, 4), (9, 4)]"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.T13",
+      "type": "Fin 13 → Fin 13 → Prop",
+      "value": "InversionCriticalM3.Statement.ofBackArcs 13\n  [(5, 0), (5, 1), (6, 1), (10, 2), (11, 2), (8, 3), (11, 3), (8, 4), (9, 4), (11, 4), (11, 5), (11, 6), (10, 8),\n    (11, 8), (12, 8), (10, 9), (11, 9), (12, 9)]"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.TmrEq",
+      "type": "{V : Type} → [Fintype V] → (V → V → Prop) → ℕ → Prop",
+      "value": "fun {V : Type} [Fintype V] (T : V → V → Prop) (r : ℕ) =>\n  InversionCriticalM3.Statement.TmrLe T r ∧ ∀ s < r, ¬InversionCriticalM3.Statement.TmrLe T s"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.TmrLe",
+      "type": "{V : Type} → [Fintype V] → (V → V → Prop) → ℕ → Prop",
+      "value": "fun {V : Type} [Fintype V] (T : V → V → Prop) (r : ℕ) =>\n  ∃ (M : Matrix V V (ZMod 2)), InversionCriticalM3.Statement.IsDecycling T M ∧ M.rank ≤ r"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.V5",
+      "type": "Fin 5 → Fin 5 → Prop",
+      "value": "InversionCriticalM3.Statement.ofBackArcs 5 [(3, 0), (3, 1), (4, 1)]"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.backArcAdj",
+      "type": "(n : ℕ) → List (ℕ × ℕ) → Fin n → Fin n → Bool",
+      "value": "fun (n : ℕ) (B : List (ℕ × ℕ)) (i j : Fin n) =>\n  decide (i < j) && !B.contains (↑j, ↑i) || decide (j < i) && B.contains (↑i, ↑j)",
+      "value_typed": "fun (n : ℕ) (B : List (ℕ × ℕ)) (i j : Fin n) =>\n  decide (i < j) && !B.contains ((↑j : ℕ), (↑i : ℕ)) || decide (j < i) && B.contains ((↑i : ℕ), (↑j : ℕ))"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.deleteVertex",
+      "type": "{V : Type} → (V → V → Prop) → (v : V) → { x : V // x ≠ v } → { x : V // x ≠ v } → Prop",
+      "value": "fun {V : Type} (T : V → V → Prop) (v : V) (x y : { x : V // x ≠ v }) => T ↑x ↑y",
+      "value_typed": "fun {V : Type} (T : V → V → Prop) (v : V) (x y : { x : V // x ≠ v }) => T (↑x : V) (↑y : V)"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.dijoin",
+      "type": "{V₁ V₂ : Type} → (V₁ → V₁ → Prop) → (V₂ → V₂ → Prop) → V₁ ⊕ V₂ → V₁ ⊕ V₂ → Prop",
+      "value": "fun {V₁ V₂ : Type} (T₁ : V₁ → V₁ → Prop) (T₂ : V₂ → V₂ → Prop) (x x_1 : V₁ ⊕ V₂) =>\n  match x, x_1 with\n  | Sum.inl a, Sum.inl b => T₁ a b\n  | Sum.inl val, Sum.inr val_1 => True\n  | Sum.inr val, Sum.inl val_1 => False\n  | Sum.inr a, Sum.inr b => T₂ a b"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.dijoinPow",
+      "type": "{V : Type} → (V → V → Prop) → (j : ℕ) → Fin j × V → Fin j × V → Prop",
+      "value": "fun {V : Type} (T : V → V → Prop) (j : ℕ) (x y : Fin j × V) => x.1 < y.1 ∨ x.1 = y.1 ∧ T x.2 y.2"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.induced",
+      "type": "{V : Type} → (V → V → Prop) → (S : Finset V) → ↥S → ↥S → Prop",
+      "value": "fun {V : Type} (T : V → V → Prop) (S : Finset V) (x y : ↥S) => T ↑x ↑y",
+      "value_typed": "fun {V : Type} (T : V → V → Prop) (S : Finset V) (x y : ↥S) => T (↑x : V) (↑y : V)"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.ofBackArcs",
+      "type": "(n : ℕ) → List (ℕ × ℕ) → Fin n → Fin n → Prop",
+      "value": "fun (n : ℕ) (B : List (ℕ × ℕ)) (i j : Fin n) => InversionCriticalM3.Statement.backArcAdj n B i j = true"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.parityDot",
+      "type": "{k : ℕ} → (Fin k → Bool) → (Fin k → Bool) → Bool",
+      "value": "fun {k : ℕ} (a b : Fin k → Bool) =>\n  List.foldl (fun (acc : Bool) (i : Fin k) => acc ^^ a i && b i) false (List.finRange k)"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.reverseAll",
+      "type": "{V : Type} → {k : ℕ} → (V → V → Prop) → (Fin k → V → Bool) → V → V → Prop",
+      "value": "fun {V : Type} {k : ℕ} (T : V → V → Prop) (X : Fin k → V → Bool) =>\n  List.foldl InversionCriticalM3.Statement.reverseIn T (List.ofFn X)"
+    },
+    {
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.reverseIn",
+      "type": "{V : Type} → (V → V → Prop) → (V → Bool) → V → V → Prop",
+      "value": "fun {V : Type} (T : V → V → Prop) (X : V → Bool) (x y : V) => if (X x && X y) = true then T y x else T x y"
+    },
+    {
+      "equations": [
+        {
+          "name": "InversionCriticalM3.Statement.wordTournament.eq_1",
+          "statement": "∀ {k : ℕ} (W : List ((Fin k → Bool) × Bool)), InversionCriticalM3.Statement.wordTournament W none none = False"
+        },
+        {
+          "name": "InversionCriticalM3.Statement.wordTournament.eq_2",
+          "statement": "∀ {k : ℕ} (W : List ((Fin k → Bool) × Bool)) (i : Fin W.length), InversionCriticalM3.Statement.wordTournament W none (some i) = (W[(↑i : ℕ)].2 = true)"
+        },
+        {
+          "name": "InversionCriticalM3.Statement.wordTournament.eq_3",
+          "statement": "∀ {k : ℕ} (W : List ((Fin k → Bool) × Bool)) (i : Fin W.length), InversionCriticalM3.Statement.wordTournament W (some i) none = (W[(↑i : ℕ)].2 = false)"
+        },
+        {
+          "name": "InversionCriticalM3.Statement.wordTournament.eq_4",
+          "statement": "∀ {k : ℕ} (W : List ((Fin k → Bool) × Bool)) (i j : Fin W.length), InversionCriticalM3.Statement.wordTournament W (some i) (some j) = (i < j ∧ InversionCriticalM3.Statement.parityDot W[(↑i : ℕ)].1 W[(↑j : ℕ)].1 = false ∨ j < i ∧ InversionCriticalM3.Statement.parityDot W[(↑i : ℕ)].1 W[(↑j : ℕ)].1 = true)"
+        }
+      ],
+      "kind": "def",
+      "name": "InversionCriticalM3.Statement.wordTournament",
+      "type": "{k : ℕ} → (W : List ((Fin k → Bool) × Bool)) → Option (Fin W.length) → Option (Fin W.length) → Prop",
+      "value": "fun {k : ℕ} (W : List ((Fin k → Bool) × Bool)) (x x_1 : Option (Fin W.length)) =>\n  match x, x_1 with\n  | none, none => False\n  | none, some i => W[↑i].2 = true\n  | some i, none => W[↑i].2 = false\n  | some i, some j =>\n    i < j ∧ InversionCriticalM3.Statement.parityDot W[↑i].1 W[↑j].1 = false ∨\n      j < i ∧ InversionCriticalM3.Statement.parityDot W[↑i].1 W[↑j].1 = true",
+      "value_typed": "fun {k : ℕ} (W : List ((Fin k → Bool) × Bool)) (x x_1 : Option (Fin W.length)) =>\n  match x, x_1 with\n  | none, none => False\n  | none, some i => W[(↑i : ℕ)].2 = true\n  | some i, none => W[(↑i : ℕ)].2 = false\n  | some i, some j =>\n    i < j ∧ InversionCriticalM3.Statement.parityDot W[(↑i : ℕ)].1 W[(↑j : ℕ)].1 = false ∨\n      j < i ∧ InversionCriticalM3.Statement.parityDot W[(↑i : ℕ)].1 W[(↑j : ℕ)].1 = true"
+    }
+  ],
+  "footguns": [],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "InversionCriticalM3.Statement.T10_automorphism_trivial",
+      "statement": "∀ (e : Fin 10 ≃ Fin 10), (∀ (x y : Fin 10), InversionCriticalM3.Statement.T10 x y ↔ InversionCriticalM3.Statement.T10 (e x) (e y)) → e = Equiv.refl (Fin 10)",
+      "statement_sha256": "e4738c6510faa16ee623766360b32597aea2b09dce021de0bfd1afe02923ef4c",
+      "statement_typed": "∀ (e : Fin 10 ≃ Fin 10), (∀ (x y : Fin 10), InversionCriticalM3.Statement.T10 x y ↔ InversionCriticalM3.Statement.T10 ((e : Fin 10 → Fin 10) x) ((e : Fin 10 → Fin 10) y)) → e = Equiv.refl (Fin 10)"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_delete_tmrEq",
+      "statement": "∀ (v : Fin 10), InversionCriticalM3.Statement.TmrEq (InversionCriticalM3.Statement.deleteVertex InversionCriticalM3.Statement.T10 v) 2",
+      "statement_sha256": "f0db2f8de8a942b62dec9ccdb50fec47d79e63a705179116ac2ce76ef9210596"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_feedbackArcSet",
+      "statement": "IsLeast {m : ℕ | ∃ (π : Fin 10 ≃ Fin 10), {p : Fin 10 × Fin 10 | π p.2 < π p.1 ∧ InversionCriticalM3.Statement.T10 p.1 p.2}.card = m} 6",
+      "statement_sha256": "06586e61c14f8649517b29d2c5d4119d2de4773794dd7ba6c45e525da61f5d2c",
+      "statement_typed": "IsLeast {m : ℕ | ∃ (π : Fin 10 ≃ Fin 10), {p : Fin 10 × Fin 10 | (π : Fin 10 → Fin 10) p.2 < (π : Fin 10 → Fin 10) p.1 ∧ InversionCriticalM3.Statement.T10 p.1 p.2}.card = m} 6"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_indecomposable",
+      "statement": "∀ (S : Finset (Fin 10)), (∀ x ∉ S, (∀ s ∈ S, InversionCriticalM3.Statement.T10 x s) ∨ ∀ s ∈ S, InversionCriticalM3.Statement.T10 s x) → S.card ≤ 1 ∨ S.card = 10",
+      "statement_sha256": "705c792d5d4e3b16425d92f66c4e489f552159d82c2c355d4277391f5c4ac3f6"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_no_bad_decycling",
+      "statement": "∀ (A : Matrix (Fin 10) (Fin 10) (ZMod 2)), ¬InversionCriticalM3.Statement.IsBadDecycling InversionCriticalM3.Statement.T10 A",
+      "statement_sha256": "715c6db012795e23b7bd6583fa0f630b20b3025357329dcfae1fcfd010cdd4b9"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_not_induced_nine",
+      "statement": "¬InversionCriticalM3.Statement.InvLe InversionCriticalM3.Statement.T10 2 ∧ ∀ (S : Finset (Fin 10)), S.card ≤ 9 → InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.induced InversionCriticalM3.Statement.T10 S) 2",
+      "statement_sha256": "e4a1ae0520baae54c416544897fcc4cd1631f3d05ea95a90bcc98152b1aaeab0"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_outDegrees",
+      "statement": "List.map (fun (v : Fin 10) => {w : Fin 10 | InversionCriticalM3.Statement.T10 v w}.card) (List.finRange 10) = [8, 6, 7, 5, 3, 6, 4, 2, 3, 1]",
+      "statement_sha256": "973a9ade7f2261cfa50b2f2e8361f0255069b52ff106d5b34255503399a8d26f"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_propertyZ",
+      "statement": "InversionCriticalM3.Statement.PropertyZ InversionCriticalM3.Statement.T10",
+      "statement_sha256": "55241c82bed389e7164bfad909c1e165bcb88651abda00dae382e888768ec5ff"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_sortedScores",
+      "statement": "((List.map (fun (v : Fin 10) => {w : Fin 10 | InversionCriticalM3.Statement.T10 v w}.card) (List.finRange 10)).mergeSort fun (a b : ℕ) => decide (a ≤ b)) = [1, 2, 3, 3, 4, 5, 6, 6, 7, 8]",
+      "statement_sha256": "3864c7e66417e25a13edfad295478923a5f889160efb73d460f10c470b48699d"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_tmrEq",
+      "statement": "InversionCriticalM3.Statement.TmrEq InversionCriticalM3.Statement.T10 2",
+      "statement_sha256": "fca6a2147c00dae593726c7413df9a84115cae4ecf462eb986f971b7aa4e9ac7"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T10_two_copies_V5",
+      "statement": "(∀ (a b : Fin 5), InversionCriticalM3.Statement.T10 (![0, 1, 2, 5, 6] a) (![0, 1, 2, 5, 6] b) ↔ InversionCriticalM3.Statement.V5 a b) ∧ (∀ (a b : Fin 5), InversionCriticalM3.Statement.T10 (![3, 4, 7, 8, 9] a) (![3, 4, 7, 8, 9] b) ↔ InversionCriticalM3.Statement.V5 a b) ∧ ∀ (a b : Fin 5), InversionCriticalM3.Statement.T10 (![0, 1, 2, 5, 6] a) (![3, 4, 7, 8, 9] b) ↔ ![0, 1, 2, 5, 6] a < ![3, 4, 7, 8, 9] b",
+      "statement_sha256": "3fe6cf8f08d0f7e76e91ffe7f75e64b07727a73a07e0b34e9b92c9288fce66a7"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T13_restrict_T10",
+      "statement": "∀ (x y : Fin 10), InversionCriticalM3.Statement.T13 (Fin.castAdd 3 x) (Fin.castAdd 3 y) ↔ InversionCriticalM3.Statement.T10 x y",
+      "statement_sha256": "a80bf26d62b87a0c2f7aba1f0572a7ca0303de37f335968bde218f3308734926"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.T13_tmrEq",
+      "statement": "InversionCriticalM3.Statement.TmrEq InversionCriticalM3.Statement.T13 4",
+      "statement_sha256": "7763cd8cd0241f17f9ca1d91fdb74abbfaad403e3b1dea89658773da957968a1"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.boundsExact_all_iff_noCritical",
+      "statement": "(∀ (k n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound k T → InversionCriticalM3.Statement.InvEq T (k + 1)) ↔ ∀ (k n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → (InversionCriticalM3.Statement.InvLe T k ↔ ∀ (S : Finset (Fin n)), ¬InversionCriticalM3.Statement.IsCritical (k + 1) (InversionCriticalM3.Statement.induced T S))",
+      "statement_sha256": "60335ec3995803172104b878c75366928878d531709e68324d454f8450fc63aa"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.boundsExact_iff_noCritical",
+      "statement": "∀ (k : ℕ), (∀ j ≤ k, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound j T → InversionCriticalM3.Statement.InvEq T (j + 1)) ↔ ∀ j ≤ k, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → (InversionCriticalM3.Statement.InvLe T j ↔ ∀ (S : Finset (Fin n)), ¬InversionCriticalM3.Statement.IsCritical (j + 1) (InversionCriticalM3.Statement.induced T S))",
+      "statement_sha256": "4bdb6da0f8256dce41ac72591e743b9137a23d13af411cb5d4b45a62c99b820e"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.boundsExact_one",
+      "statement": "∀ j ≤ 1, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound j T → InversionCriticalM3.Statement.InvEq T (j + 1)",
+      "statement_sha256": "4a9acc547253602334d8a8615a1fe34adf2c5af5e96540a960826e0c3504b62d"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.card_le_of_isBound",
+      "statement": "∀ {V : Type} [inst : Fintype V] (k : ℕ) (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound k T → Fintype.card V ≤ 2 ^ (k + 3 * 4 ^ k) + 1",
+      "statement_sha256": "05b5595390781a5a60b66d653c98d405e6ac769337be1ec215d5145955c8f477"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.card_le_of_isCritical",
+      "statement": "∀ {V : Type} [inst : Fintype V] (k : ℕ) (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsCritical (k + 1) T → Fintype.card V ≤ 2 ^ (k + 3 * 4 ^ k) + 1",
+      "statement_sha256": "1ba4b08cd18a273bdcc758b57bd9daa3b6c246ff4c35110029e80770e98db5cf"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.card_le_of_isCritical_or_succ",
+      "statement": "∀ {V : Type} [inst : Fintype V] (k : ℕ) (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsCritical k T ∨ InversionCriticalM3.Statement.IsCritical (k + 1) T → Fintype.card V ≤ 2 ^ (k + 3 * 4 ^ k) + 1",
+      "statement_sha256": "992131398d1de7ddbf50d859699de124f5510402722dc4c8b98427bcc2602c2f"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.card_le_six_of_isBound_one",
+      "statement": "∀ {V : Type} [inst : Fintype V] (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound 1 T → Fintype.card V ≤ 6 ∧ InversionCriticalM3.Statement.IsCritical 2 T",
+      "statement_sha256": "f42d9b56e5f071efc0b63227ce869144db4c43cd9561b35cb3650face1cccef5"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.censusBound_one",
+      "statement": "InversionCriticalM3.Statement.CensusBound 1 5",
+      "statement_sha256": "d3fa34ba58475426489be9bc4b06e21283295dc25a75c28cab4c8a45178259dd"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.census_card_le",
+      "statement": "∀ {V : Type} [inst : Fintype V] (k b : ℕ), InversionCriticalM3.Statement.CensusBound k b → ∀ (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound k T → Fintype.card V ≤ b + 1",
+      "statement_sha256": "4bbb2c6b3f06c6654b8530814bbc6294fb1058349229d02dba3894d0f7fb75e4"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.census_conj11",
+      "statement": "∀ {V : Type} [Fintype V] [Nonempty V] (k b : ℕ), (∀ j < k, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound j T → InversionCriticalM3.Statement.InvEq T (j + 1)) → InversionCriticalM3.Statement.CensusBound k b → ∀ (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.InvLe T (k + 2) → ∃ (v : V), ∀ (j : ℕ), InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.deleteVertex T v) j → InversionCriticalM3.Statement.InvLe T (j + 1)",
+      "statement_sha256": "7a81ff296170bd8d5431dded877762a30116838e8498f5523581f6f620a9d89f"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.census_invLe_iff_induced",
+      "statement": "∀ {V : Type} [Fintype V] (k b : ℕ), InversionCriticalM3.Statement.CensusBound k b → ∀ (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → (InversionCriticalM3.Statement.InvLe T k ↔ ∀ (S : Finset V), S.card ≤ b + 1 → InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.induced T S) k)",
+      "statement_sha256": "d743b0f96458772cd749e83f486be605eff77aadad347d6455a0b6f4cfbb0001"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.census_invLe_iff_no_critical",
+      "statement": "∀ {V : Type} [Fintype V] (k b : ℕ), InversionCriticalM3.Statement.CensusBound k b → ∀ (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → (InversionCriticalM3.Statement.InvLe T k ↔ ∀ (S : Finset V), ¬InversionCriticalM3.Statement.IsCritical (k + 1) (InversionCriticalM3.Statement.induced T S))",
+      "statement_sha256": "cd13de138df9102fcfca70f87075fdad3f14810cfb61713a3e0b5f863c69189d"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.census_isCritical",
+      "statement": "∀ {V : Type} [Fintype V] (k b : ℕ), InversionCriticalM3.Statement.CensusBound k b → ∀ (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound k T → InversionCriticalM3.Statement.IsCritical (k + 1) T",
+      "statement_sha256": "bdf1df8c382a0e6cd39f0ea45156aed222da5083d9c9eaf329a0c95168b61a19"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.census_maxBound",
+      "statement": "∀ (k b : ℕ), InversionCriticalM3.Statement.CensusBound k b → ∀ (T : Fin (b + 1) → Fin (b + 1) → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound k T → IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsBound k T} (b + 1)",
+      "statement_sha256": "d21a16d8dfd7f46a7f72c7132161af2a9ca5a8d6d983b7adda6d5cd2a8845192"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.census_maxCritical",
+      "statement": "∀ (k b : ℕ), InversionCriticalM3.Statement.CensusBound k b → ∀ (T : Fin (b + 1) → Fin (b + 1) → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsCritical (k + 1) T → IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsCritical (k + 1) T} (b + 1)",
+      "statement_sha256": "6f2a8c6d9728beb8d5616aa2dcf9af10742d89882f55183ec807c5937d9eee46"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.census_maxCritical_or_pred",
+      "statement": "∀ (k b : ℕ), InversionCriticalM3.Statement.CensusBound k b → (∀ (n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsCritical k T → n ≤ b + 1) → ∀ (T : Fin (b + 1) → Fin (b + 1) → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsCritical (k + 1) T → IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T ∧ (InversionCriticalM3.Statement.IsCritical k T ∨ InversionCriticalM3.Statement.IsCritical (k + 1) T)} (b + 1)",
+      "statement_sha256": "56335c60de18e42917510f6b89bd580b06d81b8dbe816eadb2707869f467b386"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.conj11_all_iff_boundsExact",
+      "statement": "(∀ (n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → 0 < n → ∃ (v : Fin n), ∀ (j : ℕ), InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.deleteVertex T v) j → InversionCriticalM3.Statement.InvLe T (j + 1)) ↔ ∀ (k n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound k T → InversionCriticalM3.Statement.InvEq T (k + 1)",
+      "statement_sha256": "5500aca7be54f4ef9b7d5b44fa2a2a799ebcc3cb9432b0be845219d9b0386ca5"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.conj11_iff_boundsExact",
+      "statement": "∀ (k : ℕ), (∀ (n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → 0 < n → InversionCriticalM3.Statement.InvLe T (k + 2) → ∃ (v : Fin n), ∀ (j : ℕ), InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.deleteVertex T v) j → InversionCriticalM3.Statement.InvLe T (j + 1)) ↔ ∀ j ≤ k, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound j T → InversionCriticalM3.Statement.InvEq T (j + 1)",
+      "statement_sha256": "10e33261545eed379872f55ca24a9eaff33e1963e61cd3027c74a8f1cb001848"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.conj11_invLe_three",
+      "statement": "∀ {V : Type} [Fintype V] [Nonempty V] (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.InvLe T 3 → ∃ (v : V), ∀ (j : ℕ), InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.deleteVertex T v) j → InversionCriticalM3.Statement.InvLe T (j + 1)",
+      "statement_sha256": "6376dd67cfb62d8728c41a18155074b86341ffa968629f97650ec640b48812bd"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.dijoin_tmr_propertyZ",
+      "statement": "∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] (O : V → V → Prop) (P : W → W → Prop), InversionCriticalM3.Statement.IsTournament O → InversionCriticalM3.Statement.IsTournament P → ∀ (r : ℕ), InversionCriticalM3.Statement.TmrEq O 2 → ¬InversionCriticalM3.Statement.InvLe O 2 → InversionCriticalM3.Statement.TmrEq P r → InversionCriticalM3.Statement.PropertyZ P → InversionCriticalM3.Statement.TmrEq (InversionCriticalM3.Statement.dijoin O P) (r + 2) ∧ InversionCriticalM3.Statement.PropertyZ (InversionCriticalM3.Statement.dijoin O P) ∧ ¬InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.dijoin O P) (r + 2)",
+      "statement_sha256": "658e9041b06c1caaa4c18d6f5a2d12d8e1f9675401a3919768618a6ad425c83c"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.exists_bound_ten_mul",
+      "statement": "∀ (j : ℕ), 1 ≤ j → ∃ (T : Fin (10 * j) → Fin (10 * j) → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsBound (2 * j) T",
+      "statement_sha256": "0942697dbf88c7dc6298a604966cb62910b00f16b72e6e84ed11f437d9a60063"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.exists_bound_three_mul_add_four",
+      "statement": "∀ (k : ℕ), 3 ≤ k → ∃ (T : Fin (3 * k + 4) → Fin (3 * k + 4) → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsBound k T",
+      "statement_sha256": "4656ba9f21796036d5cad629696fec91145f05bde2663c9f6a43ae0ab4535f70"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.exists_bound_three_mul_add_three",
+      "statement": "∀ (k : ℕ), ∃ (T : Fin (3 * (k + 1)) → Fin (3 * (k + 1)) → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsBound k T",
+      "statement_sha256": "68fe1932a154126623c22a35ca6c61e27c1b102709bbbb0dca293f7d284f3a96"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.exists_critical_ten_mul",
+      "statement": "∀ (j : ℕ), 1 ≤ j → ∃ (T : Fin (10 * j) → Fin (10 * j) → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsCritical (2 * j + 1) T",
+      "statement_sha256": "38082f42b1d74072e912dc06082390ce53176e5771f9980dd4baeb172f1d59fd"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.exists_critical_three_mul",
+      "statement": "∀ (k : ℕ), 1 ≤ k → ∃ (T : Fin (3 * k) → Fin (3 * k) → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsCritical k T",
+      "statement_sha256": "fce424211e6dc229e6fc0a3a50afa270cf5c1f10c379a02ad77df5a17ee9bc7c"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.exists_critical_three_mul_add_one",
+      "statement": "∀ (k : ℕ), 4 ≤ k → ∃ (T : Fin (3 * k + 1) → Fin (3 * k + 1) → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsCritical k T",
+      "statement_sha256": "b8f11f83935223d4728dae245d5500f1b4b33969366581c971c8224de4fb4c2e"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.exists_isBadDecycling_C3",
+      "statement": "∃ (A : Matrix (Fin 3) (Fin 3) (ZMod 2)), InversionCriticalM3.Statement.IsBadDecycling InversionCriticalM3.Statement.C3 A",
+      "statement_sha256": "f17a2a82cd5324aae21892f601d7ef56b2807c7d8d7fa1b9bdf62bd2b55eb3ab"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invEq_T10_delete",
+      "statement": "∀ (v : Fin 10), InversionCriticalM3.Statement.InvEq (InversionCriticalM3.Statement.deleteVertex InversionCriticalM3.Statement.T10 v) 2",
+      "statement_sha256": "82647d24c1cf1ee1e194930257846e809b2d6a17572f8b626bb612a6b4ef7888"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invEq_T13_delete",
+      "statement": "∀ (v : Fin 13), InversionCriticalM3.Statement.InvEq (InversionCriticalM3.Statement.deleteVertex InversionCriticalM3.Statement.T13 v) 3",
+      "statement_sha256": "750e1a05f13be1e0a242b5280ee12ee31c2b18ea6ab93cbf53698c2e0627ecb0"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invEq_dijoinPow_T10_delete",
+      "statement": "∀ (j : ℕ), 1 ≤ j → ∀ (v : Fin j × Fin 10), InversionCriticalM3.Statement.InvEq (InversionCriticalM3.Statement.deleteVertex (InversionCriticalM3.Statement.dijoinPow InversionCriticalM3.Statement.T10 j) v) (2 * j)",
+      "statement_sha256": "3b238ecb186163b2ca1533152be2c145301c0eb3f0b41028161dd562693acdb3"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invEq_dijoin_C3_T10",
+      "statement": "InversionCriticalM3.Statement.InvEq (InversionCriticalM3.Statement.dijoin InversionCriticalM3.Statement.C3 InversionCriticalM3.Statement.T10) 3",
+      "statement_sha256": "b90a2b6bedcb3768817ae115101144f71595915834d70b85adb7e444906410e0"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invEq_dijoin_C3_T13",
+      "statement": "InversionCriticalM3.Statement.InvEq (InversionCriticalM3.Statement.dijoin InversionCriticalM3.Statement.C3 InversionCriticalM3.Statement.T13) 5",
+      "statement_sha256": "1ca232b871d24006921ea6db5fda9c2df7803a7da218a0427d1dd97277894087"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invLe_add_two_of_isBound",
+      "statement": "∀ {V : Type} (k : ℕ) (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound k T → InversionCriticalM3.Statement.InvLe T (k + 2)",
+      "statement_sha256": "fab7c46fbe4686bd7fca9ccdf5493a5f75cf1206928e02b2c4ed76c2b965b877"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invLe_iff_induced_small",
+      "statement": "∀ {V : Type} [Fintype V] (k : ℕ) (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → (InversionCriticalM3.Statement.InvLe T k ↔ ∀ (S : Finset V), S.card ≤ 2 ^ (k + 3 * 4 ^ k) + 1 → InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.induced T S) k)",
+      "statement_sha256": "2e3ef3f123b39ad531b8e69c7d15409844e017f027a12abf52f9c0d461cb9496"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invLe_one_iff_induced_le_six",
+      "statement": "∀ {V : Type} [Fintype V] (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → (InversionCriticalM3.Statement.InvLe T 1 ↔ ∀ (S : Finset V), S.card ≤ 6 → InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.induced T S) 1)",
+      "statement_sha256": "670a256d42425712381e8cdba7ca3af03a7fea6f9bd262b6df9699040726f1cd"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invLe_two_of_isBadDecycling",
+      "statement": "∀ {V : Type} (O : V → V → Prop), InversionCriticalM3.Statement.IsTournament O → ∀ (A : Matrix V V (ZMod 2)), InversionCriticalM3.Statement.IsBadDecycling O A → InversionCriticalM3.Statement.InvLe O 2",
+      "statement_sha256": "d470b781cfc225c6f62d51dbaa87f185d1085c81d69a35b3dc5a3b01f1cfbd87"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.invLe_zero_iff_induced_le_three",
+      "statement": "∀ {V : Type} [Fintype V] (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → (InversionCriticalM3.Statement.InvLe T 0 ↔ ∀ (S : Finset V), S.card ≤ 3 → InversionCriticalM3.Statement.InvLe (InversionCriticalM3.Statement.induced T S) 0)",
+      "statement_sha256": "b192b2c27eebb88dd7d7bf13653c7ef11dee6702d77347364e472c4c536f48c3"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isBound_of_isCritical",
+      "statement": "∀ {V : Type} (k : ℕ) (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsCritical (k + 1) T → InversionCriticalM3.Statement.IsBound k T",
+      "statement_sha256": "79f79fc1acd5527bfed2f7fb5ef29e9a81e32737184fc53d7f1746cdd5dc4f68"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isCritical_C3",
+      "statement": "InversionCriticalM3.Statement.IsCritical 1 InversionCriticalM3.Statement.C3",
+      "statement_sha256": "cd111b19d1f08f11e93daf3cf4d13d0311b89ffea0819215ed9facf50c466844"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isCritical_T10",
+      "statement": "InversionCriticalM3.Statement.IsCritical 3 InversionCriticalM3.Statement.T10",
+      "statement_sha256": "b993d32235023782757290b3eb0f2eab3ead908434d45392447c2eb65d25fcd6"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isCritical_T13",
+      "statement": "InversionCriticalM3.Statement.IsCritical 4 InversionCriticalM3.Statement.T13",
+      "statement_sha256": "a3b9c3538cbb6443d97ae09ad77fec88626449109380ba30a69b5469840c6dc3"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isCritical_V5",
+      "statement": "InversionCriticalM3.Statement.IsCritical 2 InversionCriticalM3.Statement.V5",
+      "statement_sha256": "d4a4f16198efc9a799231028c4f54e8c727ada4b54adb4e6281c036ef8a133a9"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isCritical_dijoinPow_C3",
+      "statement": "∀ (k : ℕ), 1 ≤ k → InversionCriticalM3.Statement.IsCritical k (InversionCriticalM3.Statement.dijoinPow InversionCriticalM3.Statement.C3 k)",
+      "statement_sha256": "f50892b0c7dd7e6783c6041b19b6a131c30774b211a6deaaf6ea39f83d977df9"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isCritical_dijoinPow_T10",
+      "statement": "∀ (j : ℕ), 1 ≤ j → InversionCriticalM3.Statement.IsCritical (2 * j + 1) (InversionCriticalM3.Statement.dijoinPow InversionCriticalM3.Statement.T10 j)",
+      "statement_sha256": "fecdeeec7cb15590819dad33959b650766d9742c364920b5a27c5847c2b5ad9f"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isCritical_dijoinPow_of_tmr_two",
+      "statement": "∀ {V : Type} [inst : Fintype V] (O : V → V → Prop), InversionCriticalM3.Statement.IsTournament O → InversionCriticalM3.Statement.TmrEq O 2 → InversionCriticalM3.Statement.IsCritical 3 O → (∀ (w : V), InversionCriticalM3.Statement.InvEq (InversionCriticalM3.Statement.deleteVertex O w) 2) → ∀ (j : ℕ), 1 ≤ j → InversionCriticalM3.Statement.TmrEq (InversionCriticalM3.Statement.dijoinPow O j) (2 * j) ∧ InversionCriticalM3.Statement.PropertyZ (InversionCriticalM3.Statement.dijoinPow O j) ∧ InversionCriticalM3.Statement.IsCritical (2 * j + 1) (InversionCriticalM3.Statement.dijoinPow O j) ∧ ∀ (v : Fin j × V), InversionCriticalM3.Statement.InvEq (InversionCriticalM3.Statement.deleteVertex (InversionCriticalM3.Statement.dijoinPow O j) v) (2 * j)",
+      "statement_sha256": "e252596fe61bdfb042b4a3b8216fb83c5b5bcbdf9fbab5fdde8493d07afbf381"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isCritical_dijoin_T13",
+      "statement": "∀ (m : ℕ), InversionCriticalM3.Statement.IsCritical (4 + m) (InversionCriticalM3.Statement.dijoin InversionCriticalM3.Statement.T13 (InversionCriticalM3.Statement.dijoinPow InversionCriticalM3.Statement.C3 m))",
+      "statement_sha256": "c505d5871780e973d3ca1086fad333cab48306285997bfdbdc277a452d538989"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isTournament_dijoin",
+      "statement": "∀ {V₁ V₂ : Type} (T₁ : V₁ → V₁ → Prop) (T₂ : V₂ → V₂ → Prop), InversionCriticalM3.Statement.IsTournament T₁ → InversionCriticalM3.Statement.IsTournament T₂ → InversionCriticalM3.Statement.IsTournament (InversionCriticalM3.Statement.dijoin T₁ T₂)",
+      "statement_sha256": "f6ab748f7237b83d69b938b20bd8b696d83b115f519345c001ed628b6226451c"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isTournament_dijoinPow",
+      "statement": "∀ {V : Type} (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → ∀ (j : ℕ), InversionCriticalM3.Statement.IsTournament (InversionCriticalM3.Statement.dijoinPow T j)",
+      "statement_sha256": "667e73b227f07829398e69facd75433c605b734ab3342f2521184b71af15dddd"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.isTournament_ofBackArcs",
+      "statement": "∀ (n : ℕ) (B : List (ℕ × ℕ)), InversionCriticalM3.Statement.IsTournament (InversionCriticalM3.Statement.ofBackArcs n B)",
+      "statement_sha256": "bbcef1328bcef0207f44bb75e06f641f7626f524dce934c054462dd3ac64ec79"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.iso_C3_of_isBound_zero",
+      "statement": "∀ {V : Type} [Fintype V] (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound 0 T → ∃ (e : V ≃ Fin 3), ∀ (x y : V), T x y ↔ InversionCriticalM3.Statement.C3 (e x) (e y)",
+      "statement_sha256": "19fa08429e583bfcfb7cb4718ff779b3254f860c8543809483c9730ea0b11500",
+      "statement_typed": "∀ {V : Type} [Fintype V] (T : V → V → Prop), InversionCriticalM3.Statement.IsTournament T → InversionCriticalM3.Statement.IsBound 0 T → ∃ (e : V ≃ Fin 3), ∀ (x y : V), T x y ↔ InversionCriticalM3.Statement.C3 ((e : V → Fin 3) x) ((e : V → Fin 3) y)"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.maxBound_one",
+      "statement": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsBound 1 T} 6",
+      "statement_sha256": "7a725b6608d6dcb9f39d9e137a40b7eb6b571fe8e4b03b165117424cd102b686"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.maxBound_zero",
+      "statement": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsBound 0 T} 3",
+      "statement_sha256": "432e91fd3af52cb17fa439ce126059f41587700234c7eaf851c8b6da00634cbe"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.maxCritical_one",
+      "statement": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsCritical 1 T} 3",
+      "statement_sha256": "2fb800dc096c70f42299ae2ba8d8e94456b31523579e71c405d37b51349973f0"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.maxCritical_one_or_two",
+      "statement": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T ∧ (InversionCriticalM3.Statement.IsCritical 1 T ∨ InversionCriticalM3.Statement.IsCritical 2 T)} 6",
+      "statement_sha256": "5fd776e5113bf2fbb06299aa391335fedf0086388879fe0ccd920b90937dfbf1"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.maxCritical_two",
+      "statement": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), InversionCriticalM3.Statement.IsTournament T ∧ InversionCriticalM3.Statement.IsCritical 2 T} 6",
+      "statement_sha256": "906cce9ac4f4376b6fab3fbacb55036884ac38ca5ba50cd219b336194ac1beee"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.propertyZ_dijoinPow_T10",
+      "statement": "∀ (j : ℕ), 1 ≤ j → InversionCriticalM3.Statement.PropertyZ (InversionCriticalM3.Statement.dijoinPow InversionCriticalM3.Statement.T10 j)",
+      "statement_sha256": "6fb5f936a4eb296e2d197872a72d945628d2327707ae3f0608f5472745b6b08f"
+    },
+    {
+      "name": "InversionCriticalM3.Statement.tmrEq_dijoinPow_T10",
+      "statement": "∀ (j : ℕ), 1 ≤ j → InversionCriticalM3.Statement.TmrEq (InversionCriticalM3.Statement.dijoinPow InversionCriticalM3.Statement.T10 j) (2 * j)",
+      "statement_sha256": "faeb0d9243e16424185c0be13be7307386d35947b48e0a57c90473a1b294f411"
+    }
+  ]
+}

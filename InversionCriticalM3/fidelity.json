@@ -1,0 +1,1290 @@
+{
+  "schema_version": 2,
+  "target": "InversionCriticalM3",
+  "sources_sha256": "b63cc380f9678eb0818de3a26a373344ffdf4efb4bcde06ebf737eb00b32e3a3",
+  "spec_sha256": "258e3250bc46cc0de9d3cacf4796967e966a7b5143d01685200e1d8bb6d4089b",
+  "packet_sha256": "1255f7f78c90ce742d4a94f8d99abe71ab3b33385c94a5616a54c8f82a8cd1c4",
+  "spec_author": {
+    "model": "gemini-4-neon-xhigh",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "verdict": "PASS",
+      "blocking_reds": 0
+    }
+  ],
+  "external_hypotheses": [
+    {
+      "name": "FiniteAutomatonCensusHyp",
+      "class": "external_compute_scale",
+      "citation": "External L_2 minimal-DFA census (720,067 antichain subset states, 18,237 minimal DFA states, 161,956 minimal non-words across 1,328 isomorphism classes) establishing CensusBound 2 9. Exceeds pure Lean kernel compute scale; passed explicitly as a theorem hypothesis in ExactM3Bridge.lean (and parameterized generally via CensusBound k b in Challenge.lean), never declared as a Lean axiom. In Challenge.lean every theorem that uses it (census_card_le, census_isCritical, census_maxCritical, census_maxBound, census_invLe_iff_induced, census_invLe_iff_no_critical, census_maxCritical_or_pred, census_conj11) takes CensusBound k b as an explicit hypothesis; the k = 1 instance CensusBound 1 5 is proved (censusBound_one), and the k = 2 consequences m_3 = 10, p(2) = 10 and Conjecture 8.10 / 11 for inv <= 4 are conditional on CensusBound 2 9 (Sanity.lean m3_eq_ten_of_census, aubianP_two_eq_ten_of_census, conj11_invLe_four_of_census)."
+    }
+  ],
+  "footgun_signoffs": [],
+  "claims": [
+    {
+      "claim_id": "S0.1",
+      "claim_group": "S0",
+      "is_main": false,
+      "informal_statement": "Every back-arc list $B$ on $\\mathrm{Fin}\\, n$ defines a valid tournament (`IsTournament (ofBackArcs n B)`).",
+      "lean_theorem": "InversionCriticalM3.Statement.isTournament_ofBackArcs",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "bbcef1328bcef0207f44bb75e06f641f7626f524dce934c054462dd3ac64ec79",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.isTournament_ofBackArcs_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (n : ℕ) (B : List (ℕ × ℕ)), IsTournament (ofBackArcs n B)",
+        "english": "Every back-arc list $B$ on $\\mathrm{Fin}\\, n$ defines a valid tournament (`IsTournament (ofBackArcs n B)`).",
+        "comparison": "Every n and every list B with no side condition, as the claim says (listed pairs (a, b) with a <= b or a >= n are inert in backArcAdj, so \"every list\" is literal); conclusion IsTournament (ofBackArcs n B). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "S0.2",
+      "claim_group": "S0",
+      "is_main": false,
+      "informal_statement": "The dijoin $T_1 \\Rightarrow T_2$ of two tournaments is a tournament.",
+      "lean_theorem": "InversionCriticalM3.Statement.isTournament_dijoin",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "f6ab748f7237b83d69b938b20bd8b696d83b115f519345c001ed628b6226451c",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.isTournament_dijoin_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V₁ V₂ : Type} (T₁ : V₁ → V₁ → Prop) (T₂ : V₂ → V₂ → Prop), IsTournament T₁ → IsTournament T₂ → IsTournament (dijoin T₁ T₂)",
+        "english": "The dijoin $T_1 \\Rightarrow T_2$ of two tournaments is a tournament.",
+        "comparison": "Arbitrary types V1, V2, both tournament hypotheses, conclusion IsTournament (dijoin T1 T2). One-for-one. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "S0.3",
+      "claim_group": "S0",
+      "is_main": false,
+      "informal_statement": "The $j$-fold dijoin $[T]_j$ of a tournament is a tournament.",
+      "lean_theorem": "InversionCriticalM3.Statement.isTournament_dijoinPow",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "667e73b227f07829398e69facd75433c605b734ab3342f2521184b71af15dddd",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.isTournament_dijoinPow_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} (T : V → V → Prop), IsTournament T → ∀ (j : ℕ), IsTournament (dijoinPow T j)",
+        "english": "The $j$-fold dijoin $[T]_j$ of a tournament is a tournament.",
+        "comparison": "Arbitrary V, IsTournament T, every j : Nat including j = 0 (empty vertex set); conclusion IsTournament (dijoinPow T j). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "S0.4",
+      "claim_group": "S0",
+      "is_main": false,
+      "informal_statement": "Every bound $T$ of $\\mathcal{I}_k$ satisfies $\\operatorname{inv}(T) \\le k + 2$.",
+      "lean_theorem": "InversionCriticalM3.Statement.invLe_add_two_of_isBound",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "fab7c46fbe4686bd7fca9ccdf5493a5f75cf1206928e02b2c4ed76c2b965b877",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.invLe_add_two_of_isBound_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} (k : ℕ) (T : V → V → Prop), IsTournament T → IsBound k T → InvLe T (k + 2)",
+        "english": "Every bound $T$ of $\\mathcal{I}_k$ satisfies $\\operatorname{inv}(T) \\le k + 2$.",
+        "comparison": "IsTournament T -> IsBound k T -> InvLe T (k + 2) for every k; no finiteness assumed, which only widens the claim's finite setting. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C1.1",
+      "claim_group": "C1",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 0$, every finite tournament $T$ that is a bound of $\\mathcal{I}_k$ has at most $2^{k + 3 \\cdot 4^k} + 1$ vertices.",
+      "lean_theorem": "InversionCriticalM3.Statement.card_le_of_isBound",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "05b5595390781a5a60b66d653c98d405e6ac769337be1ec215d5145955c8f477",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.card_le_of_isBound_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [inst : Fintype V] (k : ℕ) (T : V → V → Prop), IsTournament T → IsBound k T → Fintype.card V ≤ 2 ^ (k + 3 * 4 ^ k) + 1",
+        "english": "For every $k \\ge 0$, every finite tournament $T$ that is a bound of $\\mathcal{I}_k$ has at most $2^{k + 3 \\cdot 4^k} + 1$ vertices.",
+        "comparison": "Fintype V, every k : Nat (k >= 0), IsTournament T, IsBound k T -> Fintype.card V <= 2 ^ (k + 3 * 4 ^ k) + 1; exponent parses as k + 3 * (4 ^ k), matching 2^{k + 3 * 4^k} + 1. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C1.2",
+      "claim_group": "C1",
+      "is_main": false,
+      "informal_statement": "Every $(k + 1)$-inversion-critical tournament is a bound of $\\mathcal{I}_k$.",
+      "lean_theorem": "InversionCriticalM3.Statement.isBound_of_isCritical",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "79f79fc1acd5527bfed2f7fb5ef29e9a81e32737184fc53d7f1746cdd5dc4f68",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.isBound_of_isCritical_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} (k : ℕ) (T : V → V → Prop), IsTournament T → IsCritical (k + 1) T → IsBound k T",
+        "english": "Every $(k + 1)$-inversion-critical tournament is a bound of $\\mathcal{I}_k$.",
+        "comparison": "IsTournament T -> IsCritical (k + 1) T -> IsBound k T for every k. Supporting inclusion lemma for C1.3. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C1.3",
+      "claim_group": "C1",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 0$, every $(k + 1)$-inversion-critical finite tournament has at most $2^{k + 3 \\cdot 4^k} + 1$ vertices (so $m_{k+1} \\le 2^{k + 3 \\cdot 4^k} + 1$, equivalently $m_k \\le 2^{k - 1 + 3 \\cdot 4^{k - 1}} + 1$ for all $k \\ge 1$).",
+      "lean_theorem": "InversionCriticalM3.Statement.card_le_of_isCritical",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "1ba4b08cd18a273bdcc758b57bd9daa3b6c246ff4c35110029e80770e98db5cf",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.card_le_of_isCritical_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [inst : Fintype V] (k : ℕ) (T : V → V → Prop), IsTournament T → IsCritical (k + 1) T → Fintype.card V ≤ 2 ^ (k + 3 * 4 ^ k) + 1",
+        "english": "For every $k \\ge 0$, every $(k + 1)$-inversion-critical finite tournament has at most $2^{k + 3 \\cdot 4^k} + 1$ vertices (so $m_{k+1} \\le 2^{k + 3 \\cdot 4^k} + 1$, equivalently $m_k \\le 2^{k - 1 + 3 \\cdot 4^{k - 1}} + 1$ for all $k \\ge 1$).",
+        "comparison": "Fintype V, IsCritical (k + 1) T -> card <= 2 ^ (k + 3 * 4 ^ k) + 1 for every k : Nat; the claim's \"equivalently m_k <= ...\" is the k -> k - 1 reindexing for k >= 1 of the same statement. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C1.4",
+      "claim_group": "C1",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 0$ and finite tournament $T$, $\\operatorname{inv}(T) \\le k$ if and only if every induced subtournament of $T$ on at most $2^{k + 3 \\cdot 4^k} + 1$ vertices has inversion number at most $k$.",
+      "lean_theorem": "InversionCriticalM3.Statement.invLe_iff_induced_small",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "2e3ef3f123b39ad531b8e69c7d15409844e017f027a12abf52f9c0d461cb9496",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.invLe_iff_induced_small_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [Fintype V] (k : ℕ) (T : V → V → Prop), IsTournament T → (InvLe T k ↔ ∀ (S : Finset V), S.card ≤ 2 ^ (k + 3 * 4 ^ k) + 1 → InvLe (induced T S) k)",
+        "english": "For every $k \\ge 0$ and finite tournament $T$, $\\operatorname{inv}(T) \\le k$ if and only if every induced subtournament of $T$ on at most $2^{k + 3 \\cdot 4^k} + 1$ vertices has inversion number at most $k$.",
+        "comparison": "Fintype V, IsTournament T: InvLe T k <-> for all S : Finset V with S.card <= 2 ^ (k + 3 * 4 ^ k) + 1, InvLe (induced T S) k. Both directions, every k. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C1.5",
+      "claim_group": "C1",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 1$, the $k$-fold dijoin $[C_3]_k$ is $k$-inversion-critical.",
+      "lean_theorem": "InversionCriticalM3.Statement.isCritical_dijoinPow_C3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "f50892b0c7dd7e6783c6041b19b6a131c30774b211a6deaaf6ea39f83d977df9",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.isCritical_dijoinPow_C3_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k : ℕ), 1 ≤ k → IsCritical k (dijoinPow C3 k)",
+        "english": "For every $k \\ge 1$, the $k$-fold dijoin $[C_3]_k$ is $k$-inversion-critical.",
+        "comparison": "For all k with 1 <= k: IsCritical k (dijoinPow C3 k). k = 0 excluded exactly as in the claim. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C1.6",
+      "claim_group": "C1",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 1$, there exists a $k$-inversion-critical tournament on $3k$ vertices.",
+      "lean_theorem": "InversionCriticalM3.Statement.exists_critical_three_mul",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "fce424211e6dc229e6fc0a3a50afa270cf5c1f10c379a02ad77df5a17ee9bc7c",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.exists_critical_three_mul_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k : ℕ), 1 ≤ k → ∃ (T : Fin (3 * k) → Fin (3 * k) → Prop), IsTournament T ∧ IsCritical k T",
+        "english": "For every $k \\ge 1$, there exists a $k$-inversion-critical tournament on $3k$ vertices.",
+        "comparison": "For all k with 1 <= k there is T on Fin (3 * k) with IsTournament T and IsCritical k T. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C1.7",
+      "claim_group": "C1",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 0$, there exists a bound of $\\mathcal{I}_k$ on $3(k + 1)$ vertices.",
+      "lean_theorem": "InversionCriticalM3.Statement.exists_bound_three_mul_add_three",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "68fe1932a154126623c22a35ca6c61e27c1b102709bbbb0dca293f7d284f3a96",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.exists_bound_three_mul_add_three_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k : ℕ), ∃ (T : Fin (3 * (k + 1)) → Fin (3 * (k + 1)) → Prop), IsTournament T ∧ IsBound k T",
+        "english": "For every $k \\ge 0$, there exists a bound of $\\mathcal{I}_k$ on $3(k + 1)$ vertices.",
+        "comparison": "For all k (including 0) there is T on Fin (3 * (k + 1)) with IsTournament T and IsBound k T. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.1",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "Every bound of $\\mathcal{I}_0$ on a finite vertex set is isomorphic to $C_3$.",
+      "lean_theorem": "InversionCriticalM3.Statement.iso_C3_of_isBound_zero",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "19fa08429e583bfcfb7cb4718ff779b3254f860c8543809483c9730ea0b11500",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.iso_C3_of_isBound_zero_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [Fintype V] (T : V → V → Prop), IsTournament T → IsBound 0 T → ∃ (e : V ≃ Fin 3), ∀ (x y : V), T x y ↔ C3 (e x) (e y)",
+        "english": "Every bound of $\\mathcal{I}_0$ on a finite vertex set is isomorphic to $C_3$.",
+        "comparison": "Fintype V, IsTournament T, IsBound 0 T -> exists e : V equiv Fin 3 with T x y <-> C3 (e x) (e y) for all x, y: an arc-preserving and arc-reflecting bijection, i.e. an isomorphism onto C3. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.2",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "$C_3$ is $1$-inversion-critical.",
+      "lean_theorem": "InversionCriticalM3.Statement.isCritical_C3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "cd111b19d1f08f11e93daf3cf4d13d0311b89ffea0819215ed9facf50c466844",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsCritical 1 C3",
+        "english": "$C_3$ is $1$-inversion-critical.",
+        "comparison": "IsCritical 1 C3 with C3 = ofBackArcs 3 [(2, 0)], the directed triangle 0 -> 1 -> 2 -> 0 (re-derived in Python; inv(C3) = 1 by brute force). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.3",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "The greatest order of a $1$-inversion-critical tournament is $3$.",
+      "lean_theorem": "InversionCriticalM3.Statement.maxCritical_one",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "2fb800dc096c70f42299ae2ba8d8e94456b31523579e71c405d37b51349973f0",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), IsTournament T ∧ IsCritical 1 T} 3",
+        "english": "The greatest order of a $1$-inversion-critical tournament is $3$.",
+        "comparison": "IsGreatest {n | exists T on Fin n, IsTournament T and IsCritical 1 T} 3: attained and an upper bound, i.e. m_1 = 3 under the claims.md definition of m_k. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.4",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "The greatest order of a bound of $\\mathcal{I}_0$ is $3$.",
+      "lean_theorem": "InversionCriticalM3.Statement.maxBound_zero",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "432e91fd3af52cb17fa439ce126059f41587700234c7eaf851c8b6da00634cbe",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), IsTournament T ∧ IsBound 0 T} 3",
+        "english": "The greatest order of a bound of $\\mathcal{I}_0$ is $3$.",
+        "comparison": "IsGreatest {n | exists T on Fin n, IsTournament T and IsBound 0 T} 3, i.e. maxBoundOrder(0) = 3. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.5",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "$V_5$ is $2$-inversion-critical.",
+      "lean_theorem": "InversionCriticalM3.Statement.isCritical_V5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "d4a4f16198efc9a799231028c4f54e8c727ada4b54adb4e6281c036ef8a133a9",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsCritical 2 V5",
+        "english": "$V_5$ is $2$-inversion-critical.",
+        "comparison": "IsCritical 2 V5 with V5 = ofBackArcs 5 [(3, 0), (3, 1), (4, 1)], the claims.md list (inv(V5) = 2 re-checked by brute force). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.6",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "Every bound of $\\mathcal{I}_1$ on a finite vertex set has at most $6$ vertices and is $2$-inversion-critical.",
+      "lean_theorem": "InversionCriticalM3.Statement.card_le_six_of_isBound_one",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "f42d9b56e5f071efc0b63227ce869144db4c43cd9561b35cb3650face1cccef5",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.card_le_six_of_isBound_one_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [inst : Fintype V] (T : V → V → Prop), IsTournament T → IsBound 1 T → Fintype.card V ≤ 6 ∧ IsCritical 2 T",
+        "english": "Every bound of $\\mathcal{I}_1$ on a finite vertex set has at most $6$ vertices and is $2$-inversion-critical.",
+        "comparison": "Fintype V, IsTournament T, IsBound 1 T -> Fintype.card V <= 6 and IsCritical 2 T. Both conjuncts present. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.7",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "The greatest order of a $2$-inversion-critical tournament is $6$.",
+      "lean_theorem": "InversionCriticalM3.Statement.maxCritical_two",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "906cce9ac4f4376b6fab3fbacb55036884ac38ca5ba50cd219b336194ac1beee",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), IsTournament T ∧ IsCritical 2 T} 6",
+        "english": "The greatest order of a $2$-inversion-critical tournament is $6$.",
+        "comparison": "IsGreatest {n | exists T on Fin n, IsTournament T and IsCritical 2 T} 6, i.e. m_2 = 6. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.8",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "The greatest order of a bound of $\\mathcal{I}_1$ is $6$.",
+      "lean_theorem": "InversionCriticalM3.Statement.maxBound_one",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "7a725b6608d6dcb9f39d9e137a40b7eb6b571fe8e4b03b165117424cd102b686",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), IsTournament T ∧ IsBound 1 T} 6",
+        "english": "The greatest order of a bound of $\\mathcal{I}_1$ is $6$.",
+        "comparison": "IsGreatest {n | exists T on Fin n, IsTournament T and IsBound 1 T} 6, i.e. maxBoundOrder(1) = 6. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.9",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "A finite tournament $T$ has $\\operatorname{inv}(T) = 0$ if and only if every induced subtournament on at most $3$ vertices has $\\operatorname{inv} = 0$.",
+      "lean_theorem": "InversionCriticalM3.Statement.invLe_zero_iff_induced_le_three",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "b192b2c27eebb88dd7d7bf13653c7ef11dee6702d77347364e472c4c536f48c3",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.invLe_zero_iff_induced_le_three_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [Fintype V] (T : V → V → Prop), IsTournament T → (InvLe T 0 ↔ ∀ (S : Finset V), S.card ≤ 3 → InvLe (induced T S) 0)",
+        "english": "A finite tournament $T$ has $\\operatorname{inv}(T) = 0$ if and only if every induced subtournament on at most $3$ vertices has $\\operatorname{inv} = 0$.",
+        "comparison": "Fintype V, IsTournament T: InvLe T 0 <-> for all S with S.card <= 3, InvLe (induced T S) 0. InvLe _ 0 is inv = 0 (acyclicity). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.10",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "A finite tournament $T$ has $\\operatorname{inv}(T) \\le 1$ if and only if every induced subtournament on at most $6$ vertices has $\\operatorname{inv} \\le 1$.",
+      "lean_theorem": "InversionCriticalM3.Statement.invLe_one_iff_induced_le_six",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "670a256d42425712381e8cdba7ca3af03a7fea6f9bd262b6df9699040726f1cd",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.invLe_one_iff_induced_le_six_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [Fintype V] (T : V → V → Prop), IsTournament T → (InvLe T 1 ↔ ∀ (S : Finset V), S.card ≤ 6 → InvLe (induced T S) 1)",
+        "english": "A finite tournament $T$ has $\\operatorname{inv}(T) \\le 1$ if and only if every induced subtournament on at most $6$ vertices has $\\operatorname{inv} \\le 1$.",
+        "comparison": "Fintype V, IsTournament T: InvLe T 1 <-> for all S with S.card <= 6, InvLe (induced T S) 1. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.11",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "Every minimal non-word of $L_1$ has length at most $5$ and encodes a tournament with inversion number at most $2$ (`CensusBound 1 5`).",
+      "lean_theorem": "InversionCriticalM3.Statement.censusBound_one",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "d3fa34ba58475426489be9bc4b06e21283295dc25a75c28cab4c8a45178259dd",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.censusBound_one_nonvacuous",
+      "exact_scope": {
+        "lean": "CensusBound 1 5",
+        "english": "Every minimal non-word of $L_1$ has length at most $5$ and encodes a tournament with inversion number at most $2$ (`CensusBound 1 5`).",
+        "comparison": "CensusBound 1 5: every W over (Fin 1 -> Bool) x Bool with IsMinNonWord W has W.length <= 5 and InvLe (wordTournament W) 2. A Python enumeration of all words up to length 9 from the Lean definitions found minimal non-words only at lengths 4 and 5, all with inv <= 2. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C2.12",
+      "claim_group": "C2",
+      "is_main": true,
+      "informal_statement": "Every nonempty finite tournament $T$ with $\\operatorname{inv}(T) \\le 3$ has a vertex $v$ such that deleting $v$ lowers the inversion number by at most $1$ (for every $j$, $\\operatorname{inv}(T - v) \\le j \\implies \\operatorname{inv}(T) \\le j + 1$).",
+      "lean_theorem": "InversionCriticalM3.Statement.conj11_invLe_three",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "6376dd67cfb62d8728c41a18155074b86341ffa968629f97650ec640b48812bd",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.conj11_invLe_three_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [Fintype V] [Nonempty V] (T : V → V → Prop), IsTournament T → InvLe T 3 → ∃ (v : V), ∀ (j : ℕ), InvLe (deleteVertex T v) j → InvLe T (j + 1)",
+        "english": "Every nonempty finite tournament $T$ with $\\operatorname{inv}(T) \\le 3$ has a vertex $v$ such that deleting $v$ lowers the inversion number by at most $1$ (for every $j$, $\\operatorname{inv}(T - v) \\le j \\implies \\operatorname{inv}(T) \\le j + 1$).",
+        "comparison": "Fintype V, Nonempty V, IsTournament T, InvLe T 3 -> exists v, for all j, InvLe (T - v) j -> InvLe T (j + 1), i.e. inv(T) <= inv(T - v) + 1. Nonemptiness and the \"lowers by at most 1\" reading match. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.1",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "$T_{10}$ is $3$-inversion-critical (hence $m_3 \\ge 10$).",
+      "lean_theorem": "InversionCriticalM3.Statement.isCritical_T10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "b993d32235023782757290b3eb0f2eab3ead908434d45392447c2eb65d25fcd6",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsCritical 3 T10",
+        "english": "$T_{10}$ is $3$-inversion-critical (hence $m_3 \\ge 10$).",
+        "comparison": "IsCritical 3 T10 with T10 = ofBackArcs 10 [(5, 0), (5, 1), (6, 1), (8, 3), (8, 4), (9, 4)], identical to claims.md (checked in Python). m_3 >= 10 follows by the definition of m_k (Sanity.lean ten_le_m3). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.2",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "Every one-vertex deletion $T_{10} - v$ ($v \\in \\mathrm{Fin}\\, 10$) has inversion number exactly $2$.",
+      "lean_theorem": "InversionCriticalM3.Statement.invEq_T10_delete",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "82647d24c1cf1ee1e194930257846e809b2d6a17572f8b626bb612a6b4ef7888",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.invEq_T10_delete_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (v : Fin 10), InvEq (deleteVertex T10 v) 2",
+        "english": "Every one-vertex deletion $T_{10} - v$ ($v \\in \\mathrm{Fin}\\, 10$) has inversion number exactly $2$.",
+        "comparison": "For all v : Fin 10, InvEq (deleteVertex T10 v) 2 (brute-force re-check: every deletion has inv exactly 2). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.3",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "$T_{10}$ satisfies $\\neg(\\operatorname{inv}(T_{10}) \\le 2)$ while every induced subtournament of $T_{10}$ on at most $9$ vertices satisfies $\\operatorname{inv} \\le 2$.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_not_induced_nine",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "e4a1ae0520baae54c416544897fcc4cd1631f3d05ea95a90bcc98152b1aaeab0",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "¬InvLe T10 2 ∧ ∀ (S : Finset (Fin 10)), S.card ≤ 9 → InvLe (induced T10 S) 2",
+        "english": "$T_{10}$ satisfies $\\neg(\\operatorname{inv}(T_{10}) \\le 2)$ while every induced subtournament of $T_{10}$ on at most $9$ vertices satisfies $\\operatorname{inv} \\le 2$.",
+        "comparison": "not InvLe T10 2 and, for all S : Finset (Fin 10) with S.card <= 9, InvLe (induced T10 S) 2. not InvLe T10 2 re-checked over all pairs of subsets. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.4",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "$T_{10}$ induces $V_5$ on $\\{0, 1, 2, 5, 6\\}$ and on $\\{3, 4, 7, 8, 9\\}$ (in order), and every arc between the two copies is oriented from smaller index to larger index.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_two_copies_V5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "3fe6cf8f08d0f7e76e91ffe7f75e64b07727a73a07e0b34e9b92c9288fce66a7",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "(∀ (a b : Fin 5), T10 (![0, 1, 2, 5, 6] a) (![0, 1, 2, 5, 6] b) ↔ V5 a b) ∧ (∀ (a b : Fin 5), T10 (![3, 4, 7, 8, 9] a) (![3, 4, 7, 8, 9] b) ↔ V5 a b) ∧ ∀ (a b : Fin 5), T10 (![0, 1, 2, 5, 6] a) (![3, 4, 7, 8, 9] b) ↔ ![0, 1, 2, 5, 6] a < ![3, 4, 7, 8, 9] b",
+        "english": "$T_{10}$ induces $V_5$ on $\\{0, 1, 2, 5, 6\\}$ and on $\\{3, 4, 7, 8, 9\\}$ (in order), and every arc between the two copies is oriented from smaller index to larger index.",
+        "comparison": "Three conjuncts: T10 on ![0,1,2,5,6] equals V5 and T10 on ![3,4,7,8,9] equals V5 (index maps increasing, so \"in order\"), and T10 (f a) (g b) <-> f a < g b on cross pairs; with asymmetry this orients every cross arc from smaller to larger index. All three re-checked in Python. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.5",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "The per-vertex out-degrees of $T_{10}$ are $[8, 6, 7, 5, 3, 6, 4, 2, 3, 1]$.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_outDegrees",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "973a9ade7f2261cfa50b2f2e8361f0255069b52ff106d5b34255503399a8d26f",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "List.map (fun (v : Fin 10) => {w : Fin 10 | T10 v w}.card) (List.finRange 10) = [8, 6, 7, 5, 3, 6, 4, 2, 3, 1]",
+        "english": "The per-vertex out-degrees of $T_{10}$ are $[8, 6, 7, 5, 3, 6, 4, 2, 3, 1]$.",
+        "comparison": "(List.finRange 10).map (out-degree in T10) = [8, 6, 7, 5, 3, 6, 4, 2, 3, 1], vertex order 0..9; re-computed in Python. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.6",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "The sorted score sequence of $T_{10}$ is $[1, 2, 3, 3, 4, 5, 6, 6, 7, 8]$.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_sortedScores",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "3864c7e66417e25a13edfad295478923a5f889160efb73d460f10c470b48699d",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "((List.map (fun (v : Fin 10) => {w : Fin 10 | T10 v w}.card) (List.finRange 10)).mergeSort fun (a b : ℕ) => decide (a ≤ b)) = [1, 2, 3, 3, 4, 5, 6, 6, 7, 8]",
+        "english": "The sorted score sequence of $T_{10}$ is $[1, 2, 3, 3, 4, 5, 6, 6, 7, 8]$.",
+        "comparison": "mergeSort with decide (a <= b) (ascending) of the out-degree list = [1, 2, 3, 3, 4, 5, 6, 6, 7, 8]; re-computed in Python. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.7",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "Every automorphism of $T_{10}$ is the identity.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_automorphism_trivial",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "e4738c6510faa16ee623766360b32597aea2b09dce021de0bfd1afe02923ef4c",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.T10_automorphism_trivial_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (e : Fin 10 ≃ Fin 10), (∀ (x y : Fin 10), T10 x y ↔ T10 (e x) (e y)) → e = Equiv.refl (Fin 10)",
+        "english": "Every automorphism of $T_{10}$ is the identity.",
+        "comparison": "For every e : Fin 10 equiv Fin 10 with T10 x y <-> T10 (e x) (e y), e = Equiv.refl. Python: the identity is the only automorphism among out-degree-preserving permutations. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.8",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "Every interval $S \\subseteq \\mathrm{Fin}\\, 10$ of $T_{10}$ is trivial ($|S| \\le 1$ or $|S| = 10$).",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_indecomposable",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "705c792d5d4e3b16425d92f66c4e489f552159d82c2c355d4277391f5c4ac3f6",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.T10_indecomposable_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (S : Finset (Fin 10)), (∀ x ∉ S, (∀ s ∈ S, T10 x s) ∨ ∀ s ∈ S, T10 s x) → S.card ≤ 1 ∨ S.card = 10",
+        "english": "Every interval $S \\subseteq \\mathrm{Fin}\\, 10$ of $T_{10}$ is trivial ($|S| \\le 1$ or $|S| = 10$).",
+        "comparison": "For every S : Finset (Fin 10) such that each x outside S beats all of S or loses to all of S (the interval/module condition), S.card <= 1 or S.card = 10. Python: no nontrivial interval among all 1024 subsets. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.9",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "The minimum number of backward arcs of $T_{10}$ over all linear orderings $\\pi : \\mathrm{Fin}\\, 10 \\simeq \\mathrm{Fin}\\, 10$ is exactly $6$.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_feedbackArcSet",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "06586e61c14f8649517b29d2c5d4119d2de4773794dd7ba6c45e525da61f5d2c",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsLeast {m : ℕ | ∃ (π : Fin 10 ≃ Fin 10), {p : Fin 10 × Fin 10 | π p.2 < π p.1 ∧ T10 p.1 p.2}.card = m} 6",
+        "english": "The minimum number of backward arcs of $T_{10}$ over all linear orderings $\\pi : \\mathrm{Fin}\\, 10 \\simeq \\mathrm{Fin}\\, 10$ is exactly $6$.",
+        "comparison": "IsLeast {m | exists pi : Fin 10 equiv Fin 10, #{(p1, p2) | pi p2 < pi p1 and T10 p1 p2} = m} 6: pi is the position map and the counted pairs are backward arcs. Python subset DP: minimum 6. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.10",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "$\\operatorname{tmr}(T_{10}) = 2$.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_tmrEq",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "fca6a2147c00dae593726c7413df9a84115cae4ecf462eb986f971b7aa4e9ac7",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "TmrEq T10 2",
+        "english": "$\\operatorname{tmr}(T_{10}) = 2$.",
+        "comparison": "TmrEq T10 2: a symmetric GF(2) decycling matrix of rank <= 2 exists and none of rank <= 0 or <= 1. Python found an alternating rank-2 decycling matrix. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.11",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "Every one-vertex deletion $T_{10} - v$ ($v \\in \\mathrm{Fin}\\, 10$) has $\\operatorname{tmr}(T_{10} - v) = 2$.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_delete_tmrEq",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "f0db2f8de8a942b62dec9ccdb50fec47d79e63a705179116ac2ce76ef9210596",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.T10_delete_tmrEq_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (v : Fin 10), TmrEq (deleteVertex T10 v) 2",
+        "english": "Every one-vertex deletion $T_{10} - v$ ($v \\in \\mathrm{Fin}\\, 10$) has $\\operatorname{tmr}(T_{10} - v) = 2$.",
+        "comparison": "For all v : Fin 10, TmrEq (deleteVertex T10 v) 2. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.12",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "$T_{10}$ satisfies Property Z.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_propertyZ",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "55241c82bed389e7164bfad909c1e165bcb88651abda00dae382e888768ec5ff",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.T10_propertyZ_nonvacuous",
+      "exact_scope": {
+        "lean": "PropertyZ T10",
+        "english": "$T_{10}$ satisfies Property Z.",
+        "comparison": "PropertyZ T10: every decycling matrix of minimum rank has zero diagonal. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.13",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "$T_{10}$ has no bad decycling matrix.",
+      "lean_theorem": "InversionCriticalM3.Statement.T10_no_bad_decycling",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "715c6db012795e23b7bd6583fa0f630b20b3025357329dcfae1fcfd010cdd4b9",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.T10_no_bad_decycling_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (A : Matrix (Fin 10) (Fin 10) (ZMod 2)), ¬IsBadDecycling T10 A",
+        "english": "$T_{10}$ has no bad decycling matrix.",
+        "comparison": "For every A : Matrix (Fin 10) (Fin 10) (ZMod 2), not IsBadDecycling T10 A, i.e. condition (*) holds for T10. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C3.14",
+      "claim_group": "C3",
+      "is_main": true,
+      "informal_statement": "$\\operatorname{inv}(C_3 \\Rightarrow T_{10}) = 3$.",
+      "lean_theorem": "InversionCriticalM3.Statement.invEq_dijoin_C3_T10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "b90a2b6bedcb3768817ae115101144f71595915834d70b85adb7e444906410e0",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "InvEq (dijoin C3 T10) 3",
+        "english": "$\\operatorname{inv}(C_3 \\Rightarrow T_{10}) = 3$.",
+        "comparison": "InvEq (dijoin C3 T10) 3, the overfullness statement. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C4.1",
+      "claim_group": "C4",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 0$, every nonempty finite tournament on $\\mathrm{Fin}\\, n$ with $\\operatorname{inv}(T) \\le k + 2$ has a vertex deletion lowering $\\operatorname{inv}$ by at most $1$ if and only if for every $j \\le k$, every bound of $\\mathcal{I}_j$ has inversion number exactly $j + 1$.",
+      "lean_theorem": "InversionCriticalM3.Statement.conj11_iff_boundsExact",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "10e33261545eed379872f55ca24a9eaff33e1963e61cd3027c74a8f1cb001848",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.conj11_iff_boundsExact_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k : ℕ), (∀ (n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → 0 < n → InvLe T (k + 2) → ∃ (v : Fin n), ∀ (j : ℕ), InvLe (deleteVertex T v) j → InvLe T (j + 1)) ↔ ∀ j ≤ k, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → IsBound j T → InvEq T (j + 1)",
+        "english": "For every $k \\ge 0$, every nonempty finite tournament on $\\mathrm{Fin}\\, n$ with $\\operatorname{inv}(T) \\le k + 2$ has a vertex deletion lowering $\\operatorname{inv}$ by at most $1$ if and only if for every $j \\le k$, every bound of $\\mathcal{I}_j$ has inversion number exactly $j + 1$.",
+        "comparison": "For all k: [for all n, T on Fin n, IsTournament T -> 0 < n -> InvLe T (k + 2) -> exists v, for all j, InvLe (T - v) j -> InvLe T (j + 1)] <-> [for all j <= k, n, T on Fin n, IsTournament T -> IsBound j T -> InvEq T (j + 1)]. Fin n covers every finite tournament up to isomorphism; 0 < n is \"nonempty\"; j <= k inclusive as in the claim. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C4.2",
+      "claim_group": "C4",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 0$, every bound of $\\mathcal{I}_j$ ($j \\le k$) has inversion number $j + 1$ if and only if for every $j \\le k$, $\\operatorname{inv}(T) \\le j$ holds exactly when $T$ contains no induced $(j + 1)$-inversion-critical subtournament.",
+      "lean_theorem": "InversionCriticalM3.Statement.boundsExact_iff_noCritical",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "4bdb6da0f8256dce41ac72591e743b9137a23d13af411cb5d4b45a62c99b820e",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.boundsExact_iff_noCritical_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k : ℕ), (∀ j ≤ k, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → IsBound j T → InvEq T (j + 1)) ↔ ∀ j ≤ k, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → (InvLe T j ↔ ∀ (S : Finset (Fin n)), ¬IsCritical (j + 1) (induced T S))",
+        "english": "For every $k \\ge 0$, every bound of $\\mathcal{I}_j$ ($j \\le k$) has inversion number $j + 1$ if and only if for every $j \\le k$, $\\operatorname{inv}(T) \\le j$ holds exactly when $T$ contains no induced $(j + 1)$-inversion-critical subtournament.",
+        "comparison": "For all k: [for all j <= k, bounds of I_j on Fin n have InvEq (j + 1)] <-> [for all j <= k, n, T on Fin n, IsTournament T -> (InvLe T j <-> for all S : Finset (Fin n), not IsCritical (j + 1) (induced T S))]. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C4.3",
+      "claim_group": "C4",
+      "is_main": true,
+      "informal_statement": "Every bound of $\\mathcal{I}_0$ and every bound of $\\mathcal{I}_1$ has inversion number $j + 1$.",
+      "lean_theorem": "InversionCriticalM3.Statement.boundsExact_one",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "4a9acc547253602334d8a8615a1fe34adf2c5af5e96540a960826e0c3504b62d",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.boundsExact_one_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ j ≤ 1, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → IsBound j T → InvEq T (j + 1)",
+        "english": "Every bound of $\\mathcal{I}_0$ and every bound of $\\mathcal{I}_1$ has inversion number $j + 1$.",
+        "comparison": "For all j <= 1, n, T on Fin n: IsTournament T -> IsBound j T -> InvEq T (j + 1), covering j = 0 and j = 1. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C4.4",
+      "claim_group": "C4",
+      "is_main": true,
+      "informal_statement": "Every nonempty finite tournament on $\\mathrm{Fin}\\, n$ has a vertex deletion lowering $\\operatorname{inv}$ by at most $1$ if and only if for every $k \\ge 0$, every bound of $\\mathcal{I}_k$ has inversion number $k + 1$.",
+      "lean_theorem": "InversionCriticalM3.Statement.conj11_all_iff_boundsExact",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "5500aca7be54f4ef9b7d5b44fa2a2a799ebcc3cb9432b0be845219d9b0386ca5",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "(∀ (n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → 0 < n → ∃ (v : Fin n), ∀ (j : ℕ), InvLe (deleteVertex T v) j → InvLe T (j + 1)) ↔ ∀ (k n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → IsBound k T → InvEq T (k + 1)",
+        "english": "Every nonempty finite tournament on $\\mathrm{Fin}\\, n$ has a vertex deletion lowering $\\operatorname{inv}$ by at most $1$ if and only if for every $k \\ge 0$, every bound of $\\mathcal{I}_k$ has inversion number $k + 1$.",
+        "comparison": "Global form: [for all n, T on Fin n, IsTournament T -> 0 < n -> exists v, ...] <-> [for all k, n, T on Fin n, IsTournament T -> IsBound k T -> InvEq T (k + 1)]. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C4.5",
+      "claim_group": "C4",
+      "is_main": true,
+      "informal_statement": "Every bound of every $\\mathcal{I}_k$ has inversion number $k + 1$ if and only if for every $k \\ge 0$, $\\operatorname{inv}(T) \\le k$ holds exactly when $T$ contains no induced $(k + 1)$-inversion-critical subtournament.",
+      "lean_theorem": "InversionCriticalM3.Statement.boundsExact_all_iff_noCritical",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "60335ec3995803172104b878c75366928878d531709e68324d454f8450fc63aa",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "(∀ (k n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → IsBound k T → InvEq T (k + 1)) ↔ ∀ (k n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → (InvLe T k ↔ ∀ (S : Finset (Fin n)), ¬IsCritical (k + 1) (induced T S))",
+        "english": "Every bound of every $\\mathcal{I}_k$ has inversion number $k + 1$ if and only if for every $k \\ge 0$, $\\operatorname{inv}(T) \\le k$ holds exactly when $T$ contains no induced $(k + 1)$-inversion-critical subtournament.",
+        "comparison": "Global form: [for all k, bounds of I_k are exact] <-> [for all k, n, T on Fin n, IsTournament T -> (InvLe T k <-> no induced (k + 1)-critical subtournament)]. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C4.6",
+      "claim_group": "C4",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 0$, every tournament in $\\mathrm{IC}_k \\cup \\mathrm{IC}_{k+1}$ has at most $2^{k + 3 \\cdot 4^k} + 1$ vertices",
+      "lean_theorem": "InversionCriticalM3.Statement.card_le_of_isCritical_or_succ",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "992131398d1de7ddbf50d859699de124f5510402722dc4c8b98427bcc2602c2f",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.card_le_of_isCritical_or_succ_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [inst : Fintype V] (k : ℕ) (T : V → V → Prop), IsTournament T → IsCritical k T ∨ IsCritical (k + 1) T → Fintype.card V ≤ 2 ^ (k + 3 * 4 ^ k) + 1",
+        "english": "For every $k \\ge 0$, every tournament in $\\mathrm{IC}_k \\cup \\mathrm{IC}_{k+1}$ has at most $2^{k + 3 \\cdot 4^k} + 1$ vertices",
+        "comparison": "Fintype V, IsTournament T, IsCritical k T or IsCritical (k + 1) T -> card <= 2 ^ (k + 3 * 4 ^ k) + 1 for every k. Bound to the bound sentence only: the f_T corollary in the claims.md parenthetical is not formalized (f_T is defined in neither claims.md nor Challenge.lean). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C4.7",
+      "claim_group": "C4",
+      "is_main": true,
+      "informal_statement": "The greatest order of a tournament in $\\mathrm{IC}_1 \\cup \\mathrm{IC}_2$ is $6$",
+      "lean_theorem": "InversionCriticalM3.Statement.maxCritical_one_or_two",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "5fd776e5113bf2fbb06299aa391335fedf0086388879fe0ccd920b90937dfbf1",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), IsTournament T ∧ (IsCritical 1 T ∨ IsCritical 2 T)} 6",
+        "english": "The greatest order of a tournament in $\\mathrm{IC}_1 \\cup \\mathrm{IC}_2$ is $6$",
+        "comparison": "IsGreatest {n | exists T on Fin n, IsTournament T and (IsCritical 1 T or IsCritical 2 T)} 6, i.e. p(1) = 6. Bound to the order sentence only; the f_T(1, k_2) corollary is not formalized. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C5.1",
+      "claim_group": "C5",
+      "is_main": true,
+      "informal_statement": "Under `CensusBound k b`, every bound of $\\mathcal{I}_k$ has at most $b + 1$ vertices.",
+      "lean_theorem": "InversionCriticalM3.Statement.census_card_le",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "4bbb2c6b3f06c6654b8530814bbc6294fb1058349229d02dba3894d0f7fb75e4",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.census_card_le_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [inst : Fintype V] (k b : ℕ), CensusBound k b → ∀ (T : V → V → Prop), IsTournament T → IsBound k T → Fintype.card V ≤ b + 1",
+        "english": "Under `CensusBound k b`, every bound of $\\mathcal{I}_k$ has at most $b + 1$ vertices.",
+        "comparison": "Fintype V, CensusBound k b as an explicit hypothesis, IsTournament T, IsBound k T -> Fintype.card V <= b + 1, for all k, b. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C5.2",
+      "claim_group": "C5",
+      "is_main": true,
+      "informal_statement": "Under `CensusBound k b`, every bound of $\\mathcal{I}_k$ is $(k + 1)$-inversion-critical.",
+      "lean_theorem": "InversionCriticalM3.Statement.census_isCritical",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "bdf1df8c382a0e6cd39f0ea45156aed222da5083d9c9eaf329a0c95168b61a19",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.census_isCritical_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [Fintype V] (k b : ℕ), CensusBound k b → ∀ (T : V → V → Prop), IsTournament T → IsBound k T → IsCritical (k + 1) T",
+        "english": "Under `CensusBound k b`, every bound of $\\mathcal{I}_k$ is $(k + 1)$-inversion-critical.",
+        "comparison": "Fintype V, CensusBound k b, IsTournament T, IsBound k T -> IsCritical (k + 1) T. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C5.3",
+      "claim_group": "C5",
+      "is_main": true,
+      "informal_statement": "Under `CensusBound k b`, any $(k + 1)$-inversion-critical tournament on $b + 1$ vertices proves $m_{k+1} = b + 1$ (at $k = 2, b = 9$ with $T_{10}$, this gives $m_3 = 10$).",
+      "lean_theorem": "InversionCriticalM3.Statement.census_maxCritical",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "6f2a8c6d9728beb8d5616aa2dcf9af10742d89882f55183ec807c5937d9eee46",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.census_maxCritical_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k b : ℕ), CensusBound k b → ∀ (T : Fin (b + 1) → Fin (b + 1) → Prop), IsTournament T → IsCritical (k + 1) T → IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), IsTournament T ∧ IsCritical (k + 1) T} (b + 1)",
+        "english": "Under `CensusBound k b`, any $(k + 1)$-inversion-critical tournament on $b + 1$ vertices proves $m_{k+1} = b + 1$ (at $k = 2, b = 9$ with $T_{10}$, this gives $m_3 = 10$).",
+        "comparison": "For all k, b: CensusBound k b -> T on Fin (b + 1), IsTournament T, IsCritical (k + 1) T -> IsGreatest {n | exists T on Fin n, IsTournament T and IsCritical (k + 1) T} (b + 1). The (2, 9) instance with T10 stays conditional on CensusBound 2 9 (Sanity.lean m3_eq_ten_of_census takes it as a hypothesis). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C5.4",
+      "claim_group": "C5",
+      "is_main": true,
+      "informal_statement": "Under `CensusBound k b`, any bound of $\\mathcal{I}_k$ on $b + 1$ vertices proves $\\operatorname{maxBoundOrder}(k) = b + 1$ (at $k = 2, b = 9$ with $T_{10}$, this gives $\\operatorname{maxBoundOrder}(2) = 10$).",
+      "lean_theorem": "InversionCriticalM3.Statement.census_maxBound",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "d21a16d8dfd7f46a7f72c7132161af2a9ca5a8d6d983b7adda6d5cd2a8845192",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.census_maxBound_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k b : ℕ), CensusBound k b → ∀ (T : Fin (b + 1) → Fin (b + 1) → Prop), IsTournament T → IsBound k T → IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), IsTournament T ∧ IsBound k T} (b + 1)",
+        "english": "Under `CensusBound k b`, any bound of $\\mathcal{I}_k$ on $b + 1$ vertices proves $\\operatorname{maxBoundOrder}(k) = b + 1$ (at $k = 2, b = 9$ with $T_{10}$, this gives $\\operatorname{maxBoundOrder}(2) = 10$).",
+        "comparison": "For all k, b: CensusBound k b -> T on Fin (b + 1), IsTournament T, IsBound k T -> IsGreatest {n | exists T on Fin n, IsTournament T and IsBound k T} (b + 1). The (2, 9) instance with T10 (a bound of I_2 by C1.2 and C3.1) stays conditional on CensusBound 2 9. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C5.5",
+      "claim_group": "C5",
+      "is_main": true,
+      "informal_statement": "Under `CensusBound k b`, a finite tournament $T$ has $\\operatorname{inv}(T) \\le k$ if and only if every induced subtournament on at most $b + 1$ vertices has $\\operatorname{inv} \\le k$ (at $k = 2, b = 9$, this is the sharp $\\le 10$-vertex criterion).",
+      "lean_theorem": "InversionCriticalM3.Statement.census_invLe_iff_induced",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "d743b0f96458772cd749e83f486be605eff77aadad347d6455a0b6f4cfbb0001",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.census_invLe_iff_induced_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [Fintype V] (k b : ℕ), CensusBound k b → ∀ (T : V → V → Prop), IsTournament T → (InvLe T k ↔ ∀ (S : Finset V), S.card ≤ b + 1 → InvLe (induced T S) k)",
+        "english": "Under `CensusBound k b`, a finite tournament $T$ has $\\operatorname{inv}(T) \\le k$ if and only if every induced subtournament on at most $b + 1$ vertices has $\\operatorname{inv} \\le k$ (at $k = 2, b = 9$, this is the sharp $\\le 10$-vertex criterion).",
+        "comparison": "Fintype V, CensusBound k b, IsTournament T -> (InvLe T k <-> for all S with S.card <= b + 1, InvLe (induced T S) k). Sharpness at (2, 9) is C3.3. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C5.6",
+      "claim_group": "C5",
+      "is_main": true,
+      "informal_statement": "Under `CensusBound k b`, a finite tournament $T$ has $\\operatorname{inv}(T) \\le k$ if and only if $T$ contains no induced $(k + 1)$-inversion-critical subtournament (at $k = 2, b = 9$, forbidding $\\mathrm{IC}_3$ alone decides $\\operatorname{inv} \\le 2$).",
+      "lean_theorem": "InversionCriticalM3.Statement.census_invLe_iff_no_critical",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "cd13de138df9102fcfca70f87075fdad3f14810cfb61713a3e0b5f863c69189d",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.census_invLe_iff_no_critical_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [Fintype V] (k b : ℕ), CensusBound k b → ∀ (T : V → V → Prop), IsTournament T → (InvLe T k ↔ ∀ (S : Finset V), ¬IsCritical (k + 1) (induced T S))",
+        "english": "Under `CensusBound k b`, a finite tournament $T$ has $\\operatorname{inv}(T) \\le k$ if and only if $T$ contains no induced $(k + 1)$-inversion-critical subtournament (at $k = 2, b = 9$, forbidding $\\mathrm{IC}_3$ alone decides $\\operatorname{inv} \\le 2$).",
+        "comparison": "Fintype V, CensusBound k b, IsTournament T -> (InvLe T k <-> for all S : Finset V, not IsCritical (k + 1) (induced T S)). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C5.7",
+      "claim_group": "C5",
+      "is_main": true,
+      "informal_statement": "Under `CensusBound k b` and $m_k \\le b + 1$, any $(k + 1)$-inversion-critical tournament on $b + 1$ vertices proves that the greatest order in $\\mathrm{IC}_k \\cup \\mathrm{IC}_{k+1}$ is $b + 1$",
+      "lean_theorem": "InversionCriticalM3.Statement.census_maxCritical_or_pred",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "56335c60de18e42917510f6b89bd580b06d81b8dbe816eadb2707869f467b386",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.census_maxCritical_or_pred_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k b : ℕ), CensusBound k b → (∀ (n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → IsCritical k T → n ≤ b + 1) → ∀ (T : Fin (b + 1) → Fin (b + 1) → Prop), IsTournament T → IsCritical (k + 1) T → IsGreatest {n : ℕ | ∃ (T : Fin n → Fin n → Prop), IsTournament T ∧ (IsCritical k T ∨ IsCritical (k + 1) T)} (b + 1)",
+        "english": "Under `CensusBound k b` and $m_k \\le b + 1$, any $(k + 1)$-inversion-critical tournament on $b + 1$ vertices proves that the greatest order in $\\mathrm{IC}_k \\cup \\mathrm{IC}_{k+1}$ is $b + 1$",
+        "comparison": "CensusBound k b, hypothesis \"every k-critical T on Fin n has n <= b + 1\" (m_k <= b + 1), T on Fin (b + 1) tournament and (k + 1)-critical -> IsGreatest {n | exists T on Fin n, IsTournament T and (IsCritical k T or IsCritical (k + 1) T)} (b + 1). Bound to the general sentence; the (2, 9) instance stays conditional on the census and the f_T corollary is not formalized. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C6.1",
+      "claim_group": "C6",
+      "is_main": true,
+      "informal_statement": "Under exactness of all bounds of $\\mathcal{I}_j$ for $j < k$ and `CensusBound k b`, every nonempty finite tournament $T$ with $\\operatorname{inv}(T) \\le k + 2$ has a vertex deletion lowering the inversion number by at most $1$ (at $k = 2, b = 9$ using `boundsExact_one`, this proves Conjecture 8.10 / 11 for all tournaments with $\\operatorname{inv}(T) \\le 4$).",
+      "lean_theorem": "InversionCriticalM3.Statement.census_conj11",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "7a81ff296170bd8d5431dded877762a30116838e8498f5523581f6f620a9d89f",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.census_conj11_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [Fintype V] [Nonempty V] (k b : ℕ), (∀ j < k, ∀ (n : ℕ) (T : Fin n → Fin n → Prop), IsTournament T → IsBound j T → InvEq T (j + 1)) → CensusBound k b → ∀ (T : V → V → Prop), IsTournament T → InvLe T (k + 2) → ∃ (v : V), ∀ (j : ℕ), InvLe (deleteVertex T v) j → InvLe T (j + 1)",
+        "english": "Under exactness of all bounds of $\\mathcal{I}_j$ for $j < k$ and `CensusBound k b`, every nonempty finite tournament $T$ with $\\operatorname{inv}(T) \\le k + 2$ has a vertex deletion lowering the inversion number by at most $1$ (at $k = 2, b = 9$ using `boundsExact_one`, this proves Conjecture 8.10 / 11 for all tournaments with $\\operatorname{inv}(T) \\le 4$).",
+        "comparison": "Fintype V, Nonempty V, [for all j < k, bounds of I_j on Fin n have InvEq (j + 1)], CensusBound k b, IsTournament T, InvLe T (k + 2) -> exists v, for all j, InvLe (T - v) j -> InvLe T (j + 1). Strict j < k matches \"for j < k\". Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "P1.1",
+      "claim_group": "P1",
+      "is_main": true,
+      "informal_statement": "Every tournament $O$ admitting a bad decycling matrix $A$ satisfies $\\operatorname{inv}(O) \\le 2$ (contrapositively, every tournament with $\\operatorname{inv}(O) \\ge 3$ satisfies condition $(*)$ unconditionally with zero computer search).",
+      "lean_theorem": "InversionCriticalM3.Statement.invLe_two_of_isBadDecycling",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "d470b781cfc225c6f62d51dbaa87f185d1085c81d69a35b3dc5a3b01f1cfbd87",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.invLe_two_of_isBadDecycling_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} (O : V → V → Prop), IsTournament O → ∀ (A : Matrix V V (ZMod 2)), IsBadDecycling O A → InvLe O 2",
+        "english": "Every tournament $O$ admitting a bad decycling matrix $A$ satisfies $\\operatorname{inv}(O) \\le 2$ (contrapositively, every tournament with $\\operatorname{inv}(O) \\ge 3$ satisfies condition $(*)$ unconditionally with zero computer search).",
+        "comparison": "For all V, O, IsTournament O, A, IsBadDecycling O A -> InvLe O 2; no finiteness or rank assumption, as in the claim. The parenthetical contrapositive is logically equivalent. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "P1.2",
+      "claim_group": "P1",
+      "is_main": false,
+      "informal_statement": "$C_3$ admits a bad decycling matrix, so condition $(*)$ fails for $C_3$.",
+      "lean_theorem": "InversionCriticalM3.Statement.exists_isBadDecycling_C3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "f17a2a82cd5324aae21892f601d7ef56b2807c7d8d7fa1b9bdf62bd2b55eb3ab",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "∃ (A : Matrix (Fin 3) (Fin 3) (ZMod 2)), IsBadDecycling C3 A",
+        "english": "$C_3$ admits a bad decycling matrix, so condition $(*)$ fails for $C_3$.",
+        "comparison": "exists A : Matrix (Fin 3) (Fin 3) (ZMod 2), IsBadDecycling C3 A. Sharpness control for P1.1. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C7.1",
+      "claim_group": "C7",
+      "is_main": true,
+      "informal_statement": "If $\\operatorname{tmr}(O) = 2$, $\\neg(\\operatorname{inv}(O) \\le 2)$, and $P$ has Property Z with $\\operatorname{tmr}(P) = r$, then $O \\Rightarrow P$ has $\\operatorname{tmr}(O \\Rightarrow P) = r + 2$, satisfies Property Z, and satisfies $\\neg(\\operatorname{inv}(O \\Rightarrow P) \\le r + 2)$.",
+      "lean_theorem": "InversionCriticalM3.Statement.dijoin_tmr_propertyZ",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "658e9041b06c1caaa4c18d6f5a2d12d8e1f9675401a3919768618a6ad425c83c",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.dijoin_tmr_propertyZ_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] (O : V → V → Prop) (P : W → W → Prop), IsTournament O → IsTournament P → ∀ (r : ℕ), TmrEq O 2 → ¬InvLe O 2 → TmrEq P r → PropertyZ P → TmrEq (dijoin O P) (r + 2) ∧ PropertyZ (dijoin O P) ∧ ¬InvLe (dijoin O P) (r + 2)",
+        "english": "If $\\operatorname{tmr}(O) = 2$, $\\neg(\\operatorname{inv}(O) \\le 2)$, and $P$ has Property Z with $\\operatorname{tmr}(P) = r$, then $O \\Rightarrow P$ has $\\operatorname{tmr}(O \\Rightarrow P) = r + 2$, satisfies Property Z, and satisfies $\\neg(\\operatorname{inv}(O \\Rightarrow P) \\le r + 2)$.",
+        "comparison": "Fintype V, W; tournaments O, P; r; TmrEq O 2; not InvLe O 2; TmrEq P r; PropertyZ P -> TmrEq (dijoin O P) (r + 2) and PropertyZ (dijoin O P) and not InvLe (dijoin O P) (r + 2). Hypotheses and the three conclusions match one-for-one. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C7.2",
+      "claim_group": "C7",
+      "is_main": true,
+      "informal_statement": "For every $j \\ge 1$, $\\operatorname{tmr}([T_{10}]_j) = 2j$.",
+      "lean_theorem": "InversionCriticalM3.Statement.tmrEq_dijoinPow_T10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "faeb0d9243e16424185c0be13be7307386d35947b48e0a57c90473a1b294f411",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.tmrEq_dijoinPow_T10_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (j : ℕ), 1 ≤ j → TmrEq (dijoinPow T10 j) (2 * j)",
+        "english": "For every $j \\ge 1$, $\\operatorname{tmr}([T_{10}]_j) = 2j$.",
+        "comparison": "For all j with 1 <= j: TmrEq (dijoinPow T10 j) (2 * j). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C7.3",
+      "claim_group": "C7",
+      "is_main": true,
+      "informal_statement": "For every $j \\ge 1$, $[T_{10}]_j$ satisfies Property Z.",
+      "lean_theorem": "InversionCriticalM3.Statement.propertyZ_dijoinPow_T10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "6fb5f936a4eb296e2d197872a72d945628d2327707ae3f0608f5472745b6b08f",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.propertyZ_dijoinPow_T10_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (j : ℕ), 1 ≤ j → PropertyZ (dijoinPow T10 j)",
+        "english": "For every $j \\ge 1$, $[T_{10}]_j$ satisfies Property Z.",
+        "comparison": "For all j with 1 <= j: PropertyZ (dijoinPow T10 j). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C7.4",
+      "claim_group": "C7",
+      "is_main": true,
+      "informal_statement": "For every $j \\ge 1$, $[T_{10}]_j$ is $(2j + 1)$-inversion-critical.",
+      "lean_theorem": "InversionCriticalM3.Statement.isCritical_dijoinPow_T10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "fecdeeec7cb15590819dad33959b650766d9742c364920b5a27c5847c2b5ad9f",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.isCritical_dijoinPow_T10_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (j : ℕ), 1 ≤ j → IsCritical (2 * j + 1) (dijoinPow T10 j)",
+        "english": "For every $j \\ge 1$, $[T_{10}]_j$ is $(2j + 1)$-inversion-critical.",
+        "comparison": "For all j with 1 <= j: IsCritical (2 * j + 1) (dijoinPow T10 j). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C7.5",
+      "claim_group": "C7",
+      "is_main": true,
+      "informal_statement": "For every $j \\ge 1$ and every vertex $v \\in \\mathrm{Fin}\\, j \\times \\mathrm{Fin}\\, 10$, $\\operatorname{inv}([T_{10}]_j - v) = 2j$.",
+      "lean_theorem": "InversionCriticalM3.Statement.invEq_dijoinPow_T10_delete",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "3b238ecb186163b2ca1533152be2c145301c0eb3f0b41028161dd562693acdb3",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.invEq_dijoinPow_T10_delete_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (j : ℕ), 1 ≤ j → ∀ (v : Fin j × Fin 10), InvEq (deleteVertex (dijoinPow T10 j) v) (2 * j)",
+        "english": "For every $j \\ge 1$ and every vertex $v \\in \\mathrm{Fin}\\, j \\times \\mathrm{Fin}\\, 10$, $\\operatorname{inv}([T_{10}]_j - v) = 2j$.",
+        "comparison": "For all j with 1 <= j and v : Fin j x Fin 10: InvEq (deleteVertex (dijoinPow T10 j) v) (2 * j). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C7.6",
+      "claim_group": "C7",
+      "is_main": true,
+      "informal_statement": "For every $j \\ge 1$, there exists a $(2j + 1)$-inversion-critical tournament on $10j$ vertices.",
+      "lean_theorem": "InversionCriticalM3.Statement.exists_critical_ten_mul",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "38082f42b1d74072e912dc06082390ce53176e5771f9980dd4baeb172f1d59fd",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.exists_critical_ten_mul_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (j : ℕ), 1 ≤ j → ∃ (T : Fin (10 * j) → Fin (10 * j) → Prop), IsTournament T ∧ IsCritical (2 * j + 1) T",
+        "english": "For every $j \\ge 1$, there exists a $(2j + 1)$-inversion-critical tournament on $10j$ vertices.",
+        "comparison": "For all j with 1 <= j there is T on Fin (10 * j) with IsTournament T and IsCritical (2 * j + 1) T; with k = 2j + 1, 10j = 5(k - 1). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C7.7",
+      "claim_group": "C7",
+      "is_main": true,
+      "informal_statement": "For every $j \\ge 1$, there exists a bound of $\\mathcal{I}_{2j}$ on $10j$ vertices.",
+      "lean_theorem": "InversionCriticalM3.Statement.exists_bound_ten_mul",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "0942697dbf88c7dc6298a604966cb62910b00f16b72e6e84ed11f437d9a60063",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.exists_bound_ten_mul_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (j : ℕ), 1 ≤ j → ∃ (T : Fin (10 * j) → Fin (10 * j) → Prop), IsTournament T ∧ IsBound (2 * j) T",
+        "english": "For every $j \\ge 1$, there exists a bound of $\\mathcal{I}_{2j}$ on $10j$ vertices.",
+        "comparison": "For all j with 1 <= j there is T on Fin (10 * j) with IsTournament T and IsBound (2 * j) T. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C7.8",
+      "claim_group": "C7",
+      "is_main": true,
+      "informal_statement": "More generally, for every finite $3$-inversion-critical tournament $O$ with $\\operatorname{tmr}(O) = 2$ and $\\operatorname{inv}(O - w) = 2$ for every $w$, and every $j \\ge 1$, the $j$-fold dijoin $[O]_j$ satisfies $\\operatorname{tmr}([O]_j) = 2j$, Property Z, is $(2j + 1)$-inversion-critical, and every one-vertex deletion has inversion number $2j$.",
+      "lean_theorem": "InversionCriticalM3.Statement.isCritical_dijoinPow_of_tmr_two",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "e252596fe61bdfb042b4a3b8216fb83c5b5bcbdf9fbab5fdde8493d07afbf381",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.isCritical_dijoinPow_of_tmr_two_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ {V : Type} [inst : Fintype V] (O : V → V → Prop), IsTournament O → TmrEq O 2 → IsCritical 3 O → (∀ (w : V), InvEq (deleteVertex O w) 2) → ∀ (j : ℕ), 1 ≤ j → TmrEq (dijoinPow O j) (2 * j) ∧ PropertyZ (dijoinPow O j) ∧ IsCritical (2 * j + 1) (dijoinPow O j) ∧ ∀ (v : Fin j × V), InvEq (deleteVertex (dijoinPow O j) v) (2 * j)",
+        "english": "More generally, for every finite $3$-inversion-critical tournament $O$ with $\\operatorname{tmr}(O) = 2$ and $\\operatorname{inv}(O - w) = 2$ for every $w$, and every $j \\ge 1$, the $j$-fold dijoin $[O]_j$ satisfies $\\operatorname{tmr}([O]_j) = 2j$, Property Z, is $(2j + 1)$-inversion-critical, and every one-vertex deletion has inversion number $2j$.",
+        "comparison": "Fintype V, IsTournament O, TmrEq O 2, IsCritical 3 O, for all w InvEq (O - w) 2, j >= 1 -> TmrEq (dijoinPow O j) (2j), PropertyZ, IsCritical (2j + 1), and every one-vertex deletion has InvEq (2j). All four conclusions present. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C8.1",
+      "claim_group": "C8",
+      "is_main": true,
+      "informal_statement": "$T_{13}$ is $4$-inversion-critical (hence $m_4 \\ge 13$).",
+      "lean_theorem": "InversionCriticalM3.Statement.isCritical_T13",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "a3b9c3538cbb6443d97ae09ad77fec88626449109380ba30a69b5469840c6dc3",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "IsCritical 4 T13",
+        "english": "$T_{13}$ is $4$-inversion-critical (hence $m_4 \\ge 13$).",
+        "comparison": "IsCritical 4 T13 with the 18-pair back-arc list identical to claims.md (checked in Python). m_4 >= 13 follows by the definition of m_k. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C8.2",
+      "claim_group": "C8",
+      "is_main": true,
+      "informal_statement": "Every one-vertex deletion $T_{13} - v$ ($v \\in \\mathrm{Fin}\\, 13$) has inversion number exactly $3$.",
+      "lean_theorem": "InversionCriticalM3.Statement.invEq_T13_delete",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "750e1a05f13be1e0a242b5280ee12ee31c2b18ea6ab93cbf53698c2e0627ecb0",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.invEq_T13_delete_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (v : Fin 13), InvEq (deleteVertex T13 v) 3",
+        "english": "Every one-vertex deletion $T_{13} - v$ ($v \\in \\mathrm{Fin}\\, 13$) has inversion number exactly $3$.",
+        "comparison": "For all v : Fin 13, InvEq (deleteVertex T13 v) 3. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C8.3",
+      "claim_group": "C8",
+      "is_main": true,
+      "informal_statement": "$\\operatorname{tmr}(T_{13}) = 4$.",
+      "lean_theorem": "InversionCriticalM3.Statement.T13_tmrEq",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "7763cd8cd0241f17f9ca1d91fdb74abbfaad403e3b1dea89658773da957968a1",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "TmrEq T13 4",
+        "english": "$\\operatorname{tmr}(T_{13}) = 4$.",
+        "comparison": "TmrEq T13 4. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C8.4",
+      "claim_group": "C8",
+      "is_main": true,
+      "informal_statement": "Restricting $T_{13}$ to its first $10$ vertices $\\{0, \\dots, 9\\}$ gives $T_{10}$ verbatim.",
+      "lean_theorem": "InversionCriticalM3.Statement.T13_restrict_T10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "a80bf26d62b87a0c2f7aba1f0572a7ca0303de37f335968bde218f3308734926",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.T13_restrict_T10_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (x y : Fin 10), T13 (Fin.castAdd 3 x) (Fin.castAdd 3 y) ↔ T10 x y",
+        "english": "Restricting $T_{13}$ to its first $10$ vertices $\\{0, \\dots, 9\\}$ gives $T_{10}$ verbatim.",
+        "comparison": "For all x, y : Fin 10, T13 (Fin.castAdd 3 x) (Fin.castAdd 3 y) <-> T10 x y; castAdd keeps the value, so this is the subtournament on {0, ..., 9}. Re-checked in Python. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C8.5",
+      "claim_group": "C8",
+      "is_main": true,
+      "informal_statement": "$\\operatorname{inv}(C_3 \\Rightarrow T_{13}) = 5$ (in contrast to overfull $T_{10}$ with $\\operatorname{inv}(C_3 \\Rightarrow T_{10}) = 3$).",
+      "lean_theorem": "InversionCriticalM3.Statement.invEq_dijoin_C3_T13",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "1ca232b871d24006921ea6db5fda9c2df7803a7da218a0427d1dd97277894087",
+      "nonvacuous_witness": "",
+      "exact_scope": {
+        "lean": "InvEq (dijoin C3 T13) 5",
+        "english": "$\\operatorname{inv}(C_3 \\Rightarrow T_{13}) = 5$ (in contrast to overfull $T_{10}$ with $\\operatorname{inv}(C_3 \\Rightarrow T_{10}) = 3$).",
+        "comparison": "InvEq (dijoin C3 T13) 5. The contrast with T10 is C3.14. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C8.6",
+      "claim_group": "C8",
+      "is_main": true,
+      "informal_statement": "For every $m \\ge 0$, the dijoin $T_{13} \\Rightarrow [C_3]_m$ is $(4 + m)$-inversion-critical.",
+      "lean_theorem": "InversionCriticalM3.Statement.isCritical_dijoin_T13",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "c505d5871780e973d3ca1086fad333cab48306285997bfdbdc277a452d538989",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.isCritical_dijoin_T13_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (m : ℕ), IsCritical (4 + m) (dijoin T13 (dijoinPow C3 m))",
+        "english": "For every $m \\ge 0$, the dijoin $T_{13} \\Rightarrow [C_3]_m$ is $(4 + m)$-inversion-critical.",
+        "comparison": "For all m : Nat (m >= 0, m = 0 included): IsCritical (4 + m) (dijoin T13 (dijoinPow C3 m)). Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C8.7",
+      "claim_group": "C8",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 4$, there exists a $k$-inversion-critical tournament on $3k + 1$ vertices.",
+      "lean_theorem": "InversionCriticalM3.Statement.exists_critical_three_mul_add_one",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "b8f11f83935223d4728dae245d5500f1b4b33969366581c971c8224de4fb4c2e",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.exists_critical_three_mul_add_one_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k : ℕ), 4 ≤ k → ∃ (T : Fin (3 * k + 1) → Fin (3 * k + 1) → Prop), IsTournament T ∧ IsCritical k T",
+        "english": "For every $k \\ge 4$, there exists a $k$-inversion-critical tournament on $3k + 1$ vertices.",
+        "comparison": "For all k with 4 <= k there is T on Fin (3 * k + 1) with IsTournament T and IsCritical k T. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    },
+    {
+      "claim_id": "C8.8",
+      "claim_group": "C8",
+      "is_main": true,
+      "informal_statement": "For every $k \\ge 3$, there exists a bound of $\\mathcal{I}_k$ on $3k + 4$ vertices.",
+      "lean_theorem": "InversionCriticalM3.Statement.exists_bound_three_mul_add_four",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "4656ba9f21796036d5cad629696fec91145f05bde2663c9f6a43ae0ab4535f70",
+      "nonvacuous_witness": "InversionCriticalM3.Statement.SanityTests.exists_bound_three_mul_add_four_nonvacuous",
+      "exact_scope": {
+        "lean": "∀ (k : ℕ), 3 ≤ k → ∃ (T : Fin (3 * k + 4) → Fin (3 * k + 4) → Prop), IsTournament T ∧ IsBound k T",
+        "english": "For every $k \\ge 3$, there exists a bound of $\\mathcal{I}_k$ on $3k + 4$ vertices.",
+        "comparison": "For all k with 3 <= k there is T on Fin (3 * k + 4) with IsTournament T and IsBound k T. Graded exact."
+      },
+      "backtranslation_agreement": "agrees",
+      "blocking_issues": []
+    }
+  ]
+}
