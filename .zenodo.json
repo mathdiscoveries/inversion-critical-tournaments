@@ -23,6 +23,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.24740172",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/inversion-critical-tournaments",
       "relation": "isSupplementTo",
       "resource_type": "other"

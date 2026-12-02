@@ -19,12 +19,12 @@ sources:
   - title: "Inversion-Critical Tournaments: Exact m_3 = 10 (Conditional on External L_2 DFA Census), Doubly-Exponential All-k Upper Bounds, Odd-k Lower Bounds m_k >= 5(k - 1), and Non-Overfull T_13 (m_4 >= 13)"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/inversion-critical-tournaments"
+    id: "https://doi.org/10.5281/zenodo.24740172"
     type: paper
-    location: "https://mathdiscoveries.org/results/inversion-critical-tournaments"
+    location: "https://doi.org/10.5281/zenodo.24740172"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them (6 of 8 main results unconditionally in pure-kernel Lean 4 and 2 of 8 L_2-census results as explicit parameterized bridges). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them (6 of 8 main results unconditionally in pure-kernel Lean 4 and 2 of 8 L_2-census results as explicit parameterized bridges). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/inversion-critical-tournaments."
 
 related_formalizations: []
 
