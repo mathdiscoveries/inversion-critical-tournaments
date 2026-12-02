@@ -1,4 +1,4 @@
-# `InversionCriticalM3`: Exact `m_3 = 10`, Explicit All-`k` `m_k` Upper Bound, `R22-2-1` Infinite Join Lower Bound `5(k - 1) ≤ m_k`, and `T13` Refutation (`3k + 1 ≤ m_k`)
+# `InversionCriticalM3`: Exact `m_3 = 10` (Conditional on External `L_2` DFA Census, `2 ≤ n ≤ 9`), Explicit All-`k` `m_k` Upper Bound, `R22-2-1` Infinite Join Lower Bound `5(k - 1) ≤ m_k`, and `T13` Refutation (`3k + 1 ≤ m_k`)
 
 **Author:** Tyler B. Hughes
 
