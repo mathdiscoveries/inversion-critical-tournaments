@@ -14,6 +14,12 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **N. Alon, E. Powierski, M. Savery, A. Scott, and E. Wilmer**, *"Invertibility of digraphs and tournaments"* (`https://arxiv.org/abs/2212.11969`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Sec. 1, Thm. 2(B), Thm. 3(A), Sec. 6.1: Question 4 on m_k (k >= 3), Conjecture 11 on vertex deletion...
+- **J. Bang-Jensen, J. C. F. da Silva, and F. Havet**, *"On the inversion number of oriented graphs"* (`https://arxiv.org/abs/2105.04137`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Sec. 1, Thm. 2(B), Sec. 6.1: Problem 1.14 asking to describe IC_k or bound m_k ("There is no upper bound...
+- **N. Behague, T. Johnston, N. Morrison, and S. Ogden**, *"A note on the invertibility of oriented graphs"* (`https://arxiv.org/abs/2404.10663`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Sec. 1, Sec. 2.2, Sec. 6.1: introduction of tournament minimum rank (tmr) over F_2.
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.

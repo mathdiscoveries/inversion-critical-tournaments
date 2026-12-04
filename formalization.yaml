@@ -25,6 +25,42 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them (6 of 8 main results unconditionally in pure-kernel Lean 4 and 2 of 8 L_2-census results as explicit parameterized bridges). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/inversion-critical-tournaments."
+  - title: "Invertibility of digraphs and tournaments"
+    authors:
+      - "N. Alon"
+      - "E. Powierski"
+      - "M. Savery"
+      - "A. Scott"
+      - "E. Wilmer"
+    id: "https://arxiv.org/abs/2212.11969"
+    type: paper
+    location: "SIAM J. Discrete Math. 38 (2024); preprint"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Sec. 1, Thm. 2(B), Thm. 3(A), Sec. 6.1: Question 4 on m_k (k >= 3), Conjecture 11 on vertex deletion, Lemma 10 finite-state scan, and forbidden-subtournament criterion for I_j."
+  - title: "On the inversion number of oriented graphs"
+    authors:
+      - "J. Bang-Jensen"
+      - "J. C. F. da Silva"
+      - "F. Havet"
+    id: "https://arxiv.org/abs/2105.04137"
+    type: paper
+    location: "Discrete Math. Theor. Comput. Sci. 23:2 (2022), #8; preprint"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Sec. 1, Thm. 2(B), Sec. 6.1: Problem 1.14 asking to describe IC_k or bound m_k (\"There is no upper bound on m_k so far\")."
+  - title: "A note on the invertibility of oriented graphs"
+    authors:
+      - "N. Behague"
+      - "T. Johnston"
+      - "N. Morrison"
+      - "S. Ogden"
+    id: "https://arxiv.org/abs/2404.10663"
+    type: paper
+    location: "Electron. J. Combin. 32(1) (2025); preprint"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Sec. 1, Sec. 2.2, Sec. 6.1: introduction of tournament minimum rank (tmr) over F_2."
 
 related_formalizations: []
 
