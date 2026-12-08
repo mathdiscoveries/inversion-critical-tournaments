@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "InversionCriticalM3",
-  "spec_sha256": "258e3250bc46cc0de9d3cacf4796967e966a7b5143d01685200e1d8bb6d4089b",
+  "spec_sha256": "c58051c30fab14164709689065280f0cb01a9f8e4553453cbf05b157f6480c93",
   "sources_sha256": "4a965182e35f2a84ec578e098f2ffc68f475b46c99c8178c55fd5d1544059ff0",
   "external_hypotheses": [
     {
@@ -1135,6 +1135,5 @@
         "comparison": "For k ≥ 3 the carrier has order 3k + 4 and the obstruction threshold is k. The endpoint again has order thirteen."
       }
     }
-  ],
-  "shipped_source_files": 15
+  ]
 }
