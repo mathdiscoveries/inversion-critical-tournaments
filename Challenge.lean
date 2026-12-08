@@ -23,7 +23,7 @@ from first principles below.
 The value `m_3 = 10` is `census_maxCritical` at `k = 2`, `b = 9` with
 `T = T10`: it rests on the census statement `CensusBound 2 9`, an external
 computation over the minimal non-words of `L_2`.  Its `k = 1` instance
-`CensusBound 1 5` is proved here (`censusBound_one`).
+`CensusBound 1 5` is stated here as `censusBound_one` and proved in `Solution.lean`.
 
 Every compared statement is proved, with the same name and type, in `Solution.lean`
 (via `InversionCriticalM3.MainTheorems`).

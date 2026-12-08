@@ -24,8 +24,10 @@ the companion paper:
      `IsOverfull T10` (`invNum (join C3 T10) = 3`).
    - Sharpness controls: `¬ StarProp C3` and `¬ StarProp V5`.
 2. **General Iterated Join Theorem for ANY `tmr = 2, inv = 3`, 3-Critical Left Factor `O`:**
-   - Covers `T10` and all 292 other overfull 3-critical classes simultaneously (as well as any
-     tournament with `tmr O = 2`, `¬ HasInvLe O 2`, and `∀ w, invNum (O.delete w) = 2`).
+   - Applies to every tournament `O` with `tmr O = 2`, `¬ HasInvLe O 2`, and
+     `∀ w, invNum (O.delete w) = 2` (the deletion hypothesis is needed for the criticality and
+     deletion conclusions), including `T10`. The companion paper reports an external enumeration
+     of 292 other overfull 3-critical classes; that enumeration is not shipped or checked here.
    - For all `j ≥ 1`: `tmr (joinPow O j) = 2 * j`, `PropertyZ (joinPow O j)`,
      `invNum (joinPow O j) = 2 * j + 1`, `∀ v, invNum ((joinPow O j).delete v) = 2 * j`,
      `IsInvCritical (2 * j + 1) (joinPow O j)`, and `IsBound (2 * j) (joinPow O j)`.

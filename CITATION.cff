@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Inversion-Critical Tournaments: Exact m_3 = 10, Explicit All-k Upper Bound, Odd-k m_k >= 5(k - 1), and Non-Overfull T_13"
+title: "Inversion-Critical Tournaments: Exact m_3 = 10 (Conditional on External L_2 DFA Census), Explicit All-k Upper Bound, Odd-k m_k >= 5(k - 1), and Non-Overfull T_13"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

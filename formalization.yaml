@@ -83,10 +83,38 @@ sources:
     author_endorsement: not-contacted
     note: "The paper proves Lemma 3.2 (Projection Lemma 1 for decycling matrices of a join). InversionCriticalM3/DecyclingMatrix.lean formalizes that lemma as decyclingMatrix_schur2_join and uses the paper's overfull-tournament and GF(2) tournament-minimum-rank (tmr) definitions in the decycling-matrix join lower bound."
 
+  - title: "Problems, proofs, and disproofs on the inversion number"
+    authors:
+      - "G. Aubian"
+      - "F. Havet"
+      - "F. Hörsch"
+      - "F. Klingelhoefer"
+      - "N. Nisse"
+      - "C. Rambaud"
+      - "Q. Vermande"
+    id: "https://arxiv.org/abs/2212.09188"
+    type: paper
+    location: "https://arxiv.org/abs/2212.09188"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source for the function f_T and p(k) = max(m_k, m_(k+1)). InversionCriticalM3/ExactM3Bridge.lean defines aubianP and aubianFT following the explicit choice f_T(k_1, k_2) = k_2 + 2 p(k_1) made in the proof of the paper's Theorem 1.13, and proves the bounds aubianP_le and aubianFT_le and the values at k = 1 (and, under the L_2 census hypothesis, at k = 2)."
+  - title: "Inversions in tournaments"
+    authors:
+      - "H. Belkhechine"
+      - "M. Bouaziz"
+      - "I. Boudabbous"
+      - "M. Pouzet"
+    id: "https://doi.org/10.1016/j.crma.2010.06.022"
+    type: paper
+    location: "C. R. Math. Acad. Sci. Paris (2010); zbMATH Zbl 1209.05105"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source (BBBP) for the tournament V5 and the order and inversion bounds for k = 1 that InversionCriticalM3/K1Automaton.lean and SmallCasesAndT10.lean reprove by the L_1 automaton census (cited there as BBBP Theorem 0.4; the theorem numbering has not been rechecked against the published paper)."
+
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Proves 6 of 8 main results unconditionally in Lean and formalizes both L_2-census-dependent main results as explicit parameterized bridges."
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide and standard axioms only in Solution.lean and the audited InversionCriticalM3 library; Challenge.lean holds the statements with sorry placeholders by design). Proves 6 of 8 main results unconditionally in Lean and formalizes both L_2-census-dependent main results as explicit parameterized bridges."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -96,14 +124,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and a local kernel-level specification comparison; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level specification comparison recorded in InversionCriticalM3/receipt.json. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level specification comparison recorded in InversionCriticalM3/receipt.json performed local mechanical proof checking. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None for the 6 unconditional main results and the general census-bridge theorems; the concrete L_2 minimal-DFA census at k = 2 (CensusBound 2 9: 18,237 minimal DFA states, 161,956 minimal non-words) is passed explicitly as a theorem hypothesis rather than re-executed inside the Lean kernel."
@@ -112,7 +140,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via InversionCriticalM3/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. An automated statement-fidelity assessment mapped the 70 formal Lean theorem statements against their informal mathematical statements; the pinned InversionCriticalM3/fidelity.json records the claim-mapping ledger, non-vacuity witness references (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked via InversionCriticalM3/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review through the Palomar submission pipeline take place after registry submission and have not yet been performed on this revision. An automated statement-fidelity assessment mapped the 70 formal Lean theorem statements against their informal mathematical statements; the pinned InversionCriticalM3/fidelity.json records the claim-mapping ledger, non-vacuity witness references (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "InversionCriticalM3.Statement"

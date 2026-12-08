@@ -34,8 +34,8 @@ This module cleanly separates:
 2. **Minimal, Non-Circular Parameterized `L_2` Census Bridge (`FiniteAutomatonCensusHyp`):**
    - `FiniteAutomatonCensusHyp` is passed as an explicit theorem hypothesis (NEVER a Lean `axiom`),
      encapsulating ONLY the two finite computational outputs of the `18,237`-state minimal DFA
-     census of `L_2` (`161,956` minimal non-words, `1,328` classes, independently reproduced by
-     three pipelines in the companion archive):
+     census of `L_2` (`161,956` minimal non-words, `1,328` classes; reported as reproduced by three independent pipelines in a companion verification archive that is not shipped or pinned in this package,
+     so these figures are reported, not checked here):
      - every minimal non-word of `L_2` has length `≤ 9`;
      - every minimal non-word `W` of `L_2` satisfies `HasInvLe (wordTournament W) 3`.
    - Derives `maxInvCriticalOrder 3 = 10` (`m_3 = 10`, settling Alon et al. Question 4 and
@@ -290,8 +290,8 @@ theorem aubianFT_one (k₂ : ℕ) : aubianFT 1 k₂ = k₂ + 12 := by
 /-! ## 4. Parameterized `L_2` Automaton Census Bridge (`m_3 = 10` & `inv ≤ 4` Conjecture 11) -/
 
 /-- Explicit, minimal computational census hypothesis for the `18,237`-state minimal DFA of
-`L_2 = wordLang 2` (`161,956` minimal non-words, `1,328` classes, independently reproduced by
-three pipelines in the companion archive).
+`L_2 = wordLang 2` (`161,956` minimal non-words, `1,328` classes; reported as reproduced by three independent pipelines in a companion verification archive that is not shipped or pinned in this package,
+so these figures are reported, not checked here).
 
 Passed explicitly as a theorem hypothesis — NEVER declared as a Lean `axiom`.
 Note that `L_0` and `L_1` are NOT included here because both are proved 100% unconditionally

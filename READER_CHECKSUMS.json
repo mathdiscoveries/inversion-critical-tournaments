@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "85d9fb79615a48634c7596b396f91f1ca122a144b96e66bae723f0b7c69a4e47",
+      "source_lines": 32,
+      "reader_sha256": "1568b0f7a631b8b25f9ef45198f020676fbfac70dd5afafbe5ba9e61220b2dd1",
+      "reader_lines": 37,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "InversionCriticalM3/fidelity-packet.json",
       "source_sha256": "e7843dbafdff010b185d144df2f3c425bcf10a045fe36edde11e195764d9d5d1",
       "source_lines": 548,
@@ -14,24 +22,24 @@
       "path": "InversionCriticalM3/fidelity.json",
       "source_sha256": "53d2701b50610891d03e14e9fbd21d9ba04ab219e5331b04ed3d7183409e935e",
       "source_lines": 1299,
-      "reader_sha256": "b6a2954369dcb4a639b381b792b878523e527f92399afba71b044e96fe9ff96b",
-      "reader_lines": 1139,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "4b26cac6fc280ecd8afc4ccd50d7cb05449ad151e21b2047297efe0361c6abd2",
+      "reader_lines": 1140,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "InversionCriticalM3/receipt.json",
-      "source_sha256": "41dcb3e076f90eaa65ca0de607e52da7bc10c2d3f4964fa3304e23233dd5c9f3",
-      "source_lines": 5823,
-      "reader_sha256": "2bdcccf66eec165485489a6c849e80826ecedea8439074e8edeb93ca4900a74c",
-      "reader_lines": 5647,
+      "source_sha256": "1456eb871509b4c9047a852cbcab08ea0f056f00e770ff517ca8025558bdda49",
+      "source_lines": 5833,
+      "reader_sha256": "03ee1de41eb2620ab2bc6826bdc1c878ed4f98586a76a8b525be5860dee2294f",
+      "reader_lines": 5648,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "98afe2bd8e53edeeea584a755c252f797e9c404235f558d8a70e44b53e21d6d1",
-      "source_lines": 27,
-      "reader_sha256": "176579a1cabab6e9dbc031628f794ca0c01685e35a74b58ca9adf1abc368a005",
-      "reader_lines": 29,
+      "source_sha256": "9a2028c8d2a91d8b986883da5f8830ee4352d2364ee4ada2d3c37d65df22722a",
+      "source_lines": 29,
+      "reader_sha256": "5c6c85f296787c605d26c48310972350446dce5f48f9c47a9796a981ceea8fff",
+      "reader_lines": 31,
       "summary": "reader checksum note added"
     }
   ]
