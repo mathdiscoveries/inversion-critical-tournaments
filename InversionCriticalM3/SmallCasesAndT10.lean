@@ -326,7 +326,7 @@ theorem six_le_maxInvCriticalOrder_two : 6 ≤ maxInvCriticalOrder 2 := by
 
 /-! ## 3. `T10`: Definition, `AAABBAABBB` Merge of Two `V5`s, and Unconditional 3-Criticality -/
 
-/-- Boolean adjacency matrix of the unique 10-vertex 3-inversion-critical tournament `T10`:
+/-- Boolean adjacency matrix of a 10-vertex 3-inversion-critical tournament `T10`:
 forward (`i < j`) except the six backward arcs `5 → 0, 5 → 1, 6 → 1, 8 → 3, 8 → 4, 9 → 4`. -/
 def t10Adj (u v : Fin 10) : Bool :=
   if u == v then false
