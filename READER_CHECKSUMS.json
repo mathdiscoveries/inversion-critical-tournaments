@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "InversionCriticalM3/fidelity-packet.json",
+      "source_sha256": "e7843dbafdff010b185d144df2f3c425bcf10a045fe36edde11e195764d9d5d1",
+      "source_lines": 548,
+      "reader_sha256": "81e619ae5ee7452549f9659aec995dd46a29bf60e5bf2c700f2f1095da96a3d5",
+      "reader_lines": 548,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "InversionCriticalM3/fidelity.json",
+      "source_sha256": "53d2701b50610891d03e14e9fbd21d9ba04ab219e5331b04ed3d7183409e935e",
+      "source_lines": 1299,
+      "reader_sha256": "b6a2954369dcb4a639b381b792b878523e527f92399afba71b044e96fe9ff96b",
+      "reader_lines": 1139,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "InversionCriticalM3/receipt.json",
+      "source_sha256": "41dcb3e076f90eaa65ca0de607e52da7bc10c2d3f4964fa3304e23233dd5c9f3",
+      "source_lines": 5823,
+      "reader_sha256": "2bdcccf66eec165485489a6c849e80826ecedea8439074e8edeb93ca4900a74c",
+      "reader_lines": 5647,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "98afe2bd8e53edeeea584a755c252f797e9c404235f558d8a70e44b53e21d6d1",
+      "source_lines": 27,
+      "reader_sha256": "176579a1cabab6e9dbc031628f794ca0c01685e35a74b58ca9adf1abc368a005",
+      "reader_lines": 29,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

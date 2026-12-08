@@ -1,0 +1,32 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Inversion-Critical Tournaments: Exact m_3 = 10, Explicit All-k Upper Bound, Odd-k m_k >= 5(k - 1), and Non-Overfull T_13",
+  "description": "Lean 4 + Mathlib formalization (inversion-critical-tournaments; zero sorry, zero native_decide, standard axioms only). Proves 6 of 8 main results unconditionally in Lean and formalizes all 2 of 8 L_2-census-dependent main results as explicit parameterized bridges. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "tournaments",
+    "inversion number",
+    "inversion-critical tournaments",
+    "finite automata",
+    "decycling matrices"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/inversion-critical-tournaments",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}
