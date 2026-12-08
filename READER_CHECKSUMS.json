@@ -22,15 +22,15 @@
       "path": "InversionCriticalM3/fidelity.json",
       "source_sha256": "53d2701b50610891d03e14e9fbd21d9ba04ab219e5331b04ed3d7183409e935e",
       "source_lines": 1299,
-      "reader_sha256": "2b590b3423ed37af5b29c286502e500b5c5dc31dabb9e728126b61e0c57c2e9c",
+      "reader_sha256": "220fa1c064381119801c6ac26229c32feb04246657138148d10269b808e2c010",
       "reader_lines": 1140,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "InversionCriticalM3/receipt.json",
-      "source_sha256": "8c58b94d199adabe17dbfceaab771081ffe942cbb255d475acb54478f916de3f",
+      "source_sha256": "9a765dad81f46fc7f393cddd3bf39de0ad573e944610908f8ab2acbef3db1aa7",
       "source_lines": 5832,
-      "reader_sha256": "275bed513d7ded2ad465ff92768aced9fcb262a99b9a979287ceec219082d202",
+      "reader_sha256": "ccda43d3a252ec5d3c5effd50724467a28ea5f4ba17007ea58b6c166ebd92134",
       "reader_lines": 5648,
       "summary": "standalone reader metadata export"
     },

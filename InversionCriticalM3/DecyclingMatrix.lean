@@ -34,7 +34,7 @@ companion archive):
    - **Alternating rank parity:** every zero-diagonal symmetric `ZMod 2` matrix has even rank.
    - **Lempel's factorization theorem:** every symmetric `ZMod 2` matrix of rank `r` with a nonzero
      diagonal factors as `X Xᵀ` over `Fin r` (and every symmetric matrix factors over `Fin (r + 1)`).
-   - Consequences: `tmr T ≤ invNum T ≤ tmr T + 1`, `PropertyZ T → tmr T + 1 ≤ invNum T`, and
+   - Consequences: `tmr T ≤ invNum T ≤ tmr T + 1`, `PropertyZ T → 1 ≤ tmr T → tmr T + 1 ≤ invNum T`, and
      `¬ HasInvLe T (2 * r + 1) → 2 * r + 2 ≤ tmr T`.
    - **Zero-computation algebraic proof of `StarProp`:** `¬ HasInvLe T 2 → StarProp T`.
 4. **Behague–Gaudart-Wifling Projection Lemma 1 & Join Lemma 2:**
