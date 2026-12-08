@@ -13,7 +13,8 @@ import Mathlib.Tactic
 /-!
 # Unconditional Pure-Kernel Certification of `L_1` (`m_2 = 6` and BBBP Theorem 0.4 Order/Inv Bounds)
 
-100% unconditional pure-kernel formalization of the complete `k = 1` automaton (`L_1`) census:
+Unconditional pure-kernel formalization of the `k = 1` automaton (`L_1`) results below. Scope:
+the kernel proves language equivalence of both DFAs with `L_1`, the rank descent, and the exhaustive DFS bounds on every minimal non-word; minimality of the 32-state DFA and the exact count of `35` minimal non-words are computational facts of the shipped tables, checked offline and not separately proved in Lean.
 
 1. **Exact 125-State Antichain Subset DFA (`k1SubStatesTree`, `k1SubTransTree`):**
    - Compiles the `k = 1` NFA (`NfaState 1` on `8192` states) into a 125-state antichain subset DFA.
@@ -24,7 +25,7 @@ import Mathlib.Tactic
      hence `W.map k1Letter ∈ wordLang 1 ↔ k1MinRun 1 W ≠ 0`.
    - Proves every non-loop transition strictly decreases `k1MinRank` (`k1MinRank 1 = 6`, `k1MinRank 0 = 0`),
      so every minimal non-word descends strictly along the non-loop DAG with no self-loops.
-3. **Exhaustive Verified DFS Over All `35` Minimal Non-Words (`k1Witnesses`):**
+3. **Exhaustive Verified DFS Over All Minimal Non-Words (`k1Witnesses`, 35 entries):**
    - Runs a 133-node pure-kernel DFS (`k1CheckMinWordsDFS 6 1 [] [] = true` via `decide +kernel`),
      verifying that EVERY minimal non-word `W` of `L_1` satisfies `W.length ≤ 5` AND
      `HasInvLe (wordTournament W) 2` (via an explicit `Lab2` decyclizing witness).
@@ -602,9 +603,10 @@ theorem mem_wordLang_one_iff_k1MinRun (W : List (Fin 4)) :
         true_and, iff_false]
       cases f.1.1 0 <;> cases f.1.2 0 <;> cases f.2 <;> decide
 
-/-! ## 3. Exhaustive Pure-Kernel DFS Over All `35` Minimal Non-Words of `L_1` -/
+/-! ## 3. Exhaustive Pure-Kernel DFS Over All Minimal Non-Words of `L_1` -/
 
-/-- The complete list of all `35` minimal non-words of `L_1`, each paired with a `Lab2`
+/-- The `35` minimal non-words of `L_1` found by the offline census (the exact count is not
+separately proved in Lean), each paired with a `Lab2`
 decyclizing witness on `Option (Fin W.length)` (`wit[0]` for `none`, `wit[i+1]` for `some i`). -/
 def k1Witnesses : List (List (Fin 4) × List Lab2) :=
 [
