@@ -3,34 +3,26 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
-      "path": ".zenodo.json",
-      "source_sha256": "85d9fb79615a48634c7596b396f91f1ca122a144b96e66bae723f0b7c69a4e47",
-      "source_lines": 32,
-      "reader_sha256": "1568b0f7a631b8b25f9ef45198f020676fbfac70dd5afafbe5ba9e61220b2dd1",
-      "reader_lines": 37,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "InversionCriticalM3/fidelity.json",
-      "source_sha256": "fc51f8123e6ff24f9711ad5f5b25e8aa3247e23961e628ad2f9491e94fe37749",
+      "source_sha256": "6e26278109a76316df063d9e2c2165e8d20e7917c1dbb317475888aaea027a82",
       "source_lines": 1299,
-      "reader_sha256": "a6527b06c0f9162afab369dbbd59bcc264ddafe0f21a11821a5bb63435f14e84",
+      "reader_sha256": "5061ac8a115fe760352e823e69748c4d3ac5d63c985a4d573bba90ea42b3da52",
       "reader_lines": 1139,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "InversionCriticalM3/receipt.json",
-      "source_sha256": "ccf9f17c666b0fb0a9e1b5e42d6c61fd42eb9fe4ec251b3f15bbc6796b8e1a25",
-      "source_lines": 5834,
+      "source_sha256": "a01342739f20c06cd7eb78837186afc984617799d750c93ee19fd7d5cfd469b9",
+      "source_lines": 5832,
       "reader_sha256": "ccda43d3a252ec5d3c5effd50724467a28ea5f4ba17007ea58b6c166ebd92134",
       "reader_lines": 5648,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "9a2028c8d2a91d8b986883da5f8830ee4352d2364ee4ada2d3c37d65df22722a",
+      "source_sha256": "4e86cac0eb7bf1c1fcd09bd73d77f39c10e8d3c576f8034a29e0576998c93a56",
       "source_lines": 29,
-      "reader_sha256": "5c6c85f296787c605d26c48310972350446dce5f48f9c47a9796a981ceea8fff",
+      "reader_sha256": "f0e4cd9de2005e78b1d37a3cdbb5ea5cf9e60a10b942a7c770976fa399705023",
       "reader_lines": 31,
       "summary": "reader checksum note added"
     }

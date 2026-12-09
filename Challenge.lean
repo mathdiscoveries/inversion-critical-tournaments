@@ -22,7 +22,8 @@ from first principles below.
 
 The value `m_3 = 10` is `census_maxCritical` at `k = 2`, `b = 9` with
 `T = T10`: it rests on the census statement `CensusBound 2 9`, an external
-computation over the minimal non-words of `L_2`.  Its `k = 1` instance
+computation asserting that every minimal non-word `W` of `L_2` has length
+`|W| ≤ 9` (tournament order `|V(T)| = |W| + 1 ≤ 10`) and `inv(T(W)) ≤ 3`.  Its `k = 1` instance
 `CensusBound 1 5` is stated here as `censusBound_one` and proved in `Solution.lean`.
 
 Every compared statement is proved, with the same name and type, in `Solution.lean`
@@ -203,9 +204,9 @@ theorem invLe_add_two_of_isBound {V : Type} (k : ℕ) (T : V → V → Prop) (hT
     (hB : IsBound k T) : InvLe T (k + 2) := by
   sorry
 
-/-! ## Theorem 1(A): bounds for every k -/
+/-! ## Theorem 1, Corollaries 10–11, and Lemma 12: bounds for every k -/
 
-/-- Theorem 1(A): every bound of `I_k` has at most `2 ^ (k + 3 * 4 ^ k) + 1` vertices. -/
+/-- Theorem 1: every bound of `I_k` has at most `2 ^ (k + 3 * 4 ^ k) + 1` vertices. -/
 theorem card_le_of_isBound {V : Type} [Fintype V] (k : ℕ) (T : V → V → Prop)
     (hT : IsTournament T) (hB : IsBound k T) : Fintype.card V ≤ 2 ^ (k + 3 * 4 ^ k) + 1 := by
   sorry
@@ -215,14 +216,14 @@ theorem isBound_of_isCritical {V : Type} (k : ℕ) (T : V → V → Prop) (hT : 
     (hC : IsCritical (k + 1) T) : IsBound k T := by
   sorry
 
-/-- Theorem 1(A): every `(k + 1)`-inversion-critical tournament has at most
+/-- Corollary 10 (Theorem 1): every `(k + 1)`-inversion-critical tournament has at most
 `2 ^ (k + 3 * 4 ^ k) + 1` vertices. -/
 theorem card_le_of_isCritical {V : Type} [Fintype V] (k : ℕ) (T : V → V → Prop)
     (hT : IsTournament T) (hC : IsCritical (k + 1) T) :
     Fintype.card V ≤ 2 ^ (k + 3 * 4 ^ k) + 1 := by
   sorry
 
-/-- Theorem 1(A): `inv(T) ≤ k` is decided by the subtournaments on at most
+/-- Corollary 11 (Theorem 1): `inv(T) ≤ k` is decided by the subtournaments on at most
 `2 ^ (k + 3 * 4 ^ k) + 1` vertices. -/
 theorem invLe_iff_induced_small {V : Type} [Fintype V] (k : ℕ) (T : V → V → Prop)
     (hT : IsTournament T) :
@@ -243,9 +244,9 @@ theorem exists_bound_three_mul_add_three (k : ℕ) :
     ∃ T : Fin (3 * (k + 1)) → Fin (3 * (k + 1)) → Prop, IsTournament T ∧ IsBound k T := by
   sorry
 
-/-! ## Theorem 1(B): the small cases -/
+/-! ## Theorem 2, Lemma 13, and Corollary 14: the small cases -/
 
-/-- Theorem 1(B), `k = 0`: every bound of `I_0` is isomorphic to `C₃`. -/
+/-- Theorem 2, `k = 0`: every bound of `I_0` is isomorphic to `C₃`. -/
 theorem iso_C3_of_isBound_zero {V : Type} [Fintype V] (T : V → V → Prop) (hT : IsTournament T)
     (hB : IsBound 0 T) : ∃ e : V ≃ Fin 3, ∀ x y, T x y ↔ C3 (e x) (e y) := by
   sorry
@@ -268,7 +269,7 @@ theorem maxBound_zero :
 theorem isCritical_V5 : IsCritical 2 V5 := by
   sorry
 
-/-- Theorem 1(B), `k = 1`: every bound of `I_1` has at most 6 vertices and is
+/-- Theorem 2, `k = 1`: every bound of `I_1` has at most 6 vertices and is
 2-inversion-critical. -/
 theorem card_le_six_of_isBound_one {V : Type} [Fintype V] (T : V → V → Prop)
     (hT : IsTournament T) (hB : IsBound 1 T) : Fintype.card V ≤ 6 ∧ IsCritical 2 T := by
@@ -492,7 +493,7 @@ theorem maxCritical_one_or_two :
       (IsCritical 1 T ∨ IsCritical 2 T)} 6 := by
   sorry
 
-/-! ## Theorem 4: decycling matrices and the dijoin lower bound -/
+/-! ## Proposition 21, Lemma 22, and Theorem 7: decycling matrices and the dijoin lower bound -/
 
 /-- `tmr(T₁₀) = 2`. -/
 theorem T10_tmrEq : TmrEq T10 2 := by
@@ -520,7 +521,7 @@ theorem invLe_two_of_isBadDecycling {V : Type} (O : V → V → Prop) (hO : IsTo
 theorem exists_isBadDecycling_C3 : ∃ A : Matrix (Fin 3) (Fin 3) (ZMod 2), IsBadDecycling C3 A := by
   sorry
 
-/-- Theorem 4 (Lemma 2): if `tmr(O) = 2`, `inv(O) > 2` and `P` has Property Z with
+/-- Lemma 22: if `tmr(O) = 2`, `inv(O) > 2` and `P` has Property Z with
 `tmr(P) = r`, then `O ⇒ P` has `tmr = r + 2`, has Property Z and has
 `inv > r + 2`. -/
 theorem dijoin_tmr_propertyZ {V W : Type} [Fintype V] [Fintype W] (O : V → V → Prop)
@@ -570,7 +571,7 @@ theorem isCritical_dijoinPow_of_tmr_two {V : Type} [Fintype V] (O : V → V → 
       ∀ v, InvEq (deleteVertex (dijoinPow O j) v) (2 * j) := by
   sorry
 
-/-! ## Theorem 5: the critical tournament T₁₃ -/
+/-! ## Lemmas 23–26 and Theorem 8: the critical tournament T₁₃ -/
 
 /-- `T₁₃` is 4-inversion-critical. -/
 theorem isCritical_T13 : IsCritical 4 T13 := by
