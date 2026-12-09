@@ -410,7 +410,7 @@ every compared theorem of `Challenge.lean` (proved under the same names in
 #print axioms InversionCriticalM3.Statement.exists_critical_three_mul_add_one
 #print axioms InversionCriticalM3.Statement.exists_bound_three_mul_add_four
 
--- Full public-declaration coverage closure
+-- Full public theorem-and-lemma coverage closure
 #print axioms InversionCriticalM3.Bridge.backArc_card_eq
 #print axioms InversionCriticalM3.Bridge.boundsExact_iff
 #print axioms InversionCriticalM3.Bridge.c3_edge

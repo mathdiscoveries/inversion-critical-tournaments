@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "InversionCriticalM3",
   "spec_sha256": "5d66975db9e8935eaa9a0fc9b8c1ce8aa22153b1b52f84266af6efb905aaa9ef",
-  "sources_sha256": "4a965182e35f2a84ec578e098f2ffc68f475b46c99c8178c55fd5d1544059ff0",
+  "sources_sha256": "80ba71386233bd3c7ae724cf59c4af4a5d3e9f3d795e5b6790c911e57de95ad9",
   "external_hypotheses": [
     {
       "name": "FiniteAutomatonCensusHyp",
@@ -1135,5 +1135,6 @@
         "comparison": "For k ≥ 3 the carrier has order 3k + 4 and the obstruction threshold is k. The endpoint again has order thirteen."
       }
     }
-  ]
+  ],
+  "shipped_source_files": 15
 }

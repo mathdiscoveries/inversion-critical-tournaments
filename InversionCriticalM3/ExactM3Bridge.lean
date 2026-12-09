@@ -239,8 +239,9 @@ theorem noIC2NeededUpTo_one : NoIC2NeededUpTo 1 :=
 
 /-! ## 3. Aubian et al. `p(k)` and `f_T(k₁, k₂)` -/
 
-/-- `p(k) = max(m_k, m_{k+1})`: the maximum order of a tournament in `IC_k ∪ IC_{k+1}`
-(Aubian et al., Theorem 1.13). -/
+/-- `p(k) = max(m_k, m_{k+1})`: for positive `k ≥ 1`, the maximum order of a tournament in
+`IC_k ∪ IC_{k+1}` (Aubian et al., Theorem 1.13). At `k = 0`, `m_0 = 0` by convention in
+`maxInvCriticalOrder`, so `aubianP 0 = maxInvCriticalOrder 1` (the maximum order in `IC_1`). -/
 noncomputable def aubianP (k : ℕ) : ℕ :=
   max (maxInvCriticalOrder k) (maxInvCriticalOrder (k + 1))
 

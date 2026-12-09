@@ -558,9 +558,11 @@ theorem existsBoundOfOrder_bdd {k n : ℕ} (h : ExistsBoundOfOrder k n) :
   rw [Fintype.card_fin] at hle
   omega
 
-/-- `maxInvCriticalOrder k` (`m_k`): the maximum number of vertices of a `k`-inversion-critical
-tournament (`0` when `k = 0`, where `IC_0` is empty). Well-defined unconditionally via
-`invCritical_order_le` and `[C_3]_k ∈ IC_k`. -/
+/-- `maxInvCriticalOrder k` (`m_k`): for `k ≥ 1`, the maximum number of vertices of a
+`k`-inversion-critical tournament (well-defined via `invCritical_order_le` and
+`[C_3]_k ∈ IC_k`). Set to `0` by convention at `k = 0` (matching the conventional empty
+`IC_0` on nonempty tournaments; note that the internal helper `Basic.IsInvCritical 0` uses
+truncated `ℕ` subtraction `0 - 1 = 0`, so the maximum-order theorems apply only for `1 ≤ k`). -/
 noncomputable def maxInvCriticalOrder (k : ℕ) : ℕ := by
   classical
   exact if hk : 1 ≤ k then

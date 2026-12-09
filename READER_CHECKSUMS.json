@@ -1,20 +1,101 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "5d66975db9e8935eaa9a0fc9b8c1ce8aa22153b1b52f84266af6efb905aaa9ef",
+      "source_lines": 615,
+      "reader_sha256": "5d66975db9e8935eaa9a0fc9b8c1ce8aa22153b1b52f84266af6efb905aaa9ef",
+      "reader_lines": 615,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "258e3250bc46cc0de9d3cacf4796967e966a7b5143d01685200e1d8bb6d4089b"
+    },
+    {
+      "path": "InversionCriticalM3/Basic.lean",
+      "source_sha256": "fa721e4b575ef8f292944547c60d57c83cbd654c1469e821ed287fa0908f1ecc",
+      "source_lines": 941,
+      "reader_sha256": "fa721e4b575ef8f292944547c60d57c83cbd654c1469e821ed287fa0908f1ecc",
+      "reader_lines": 941,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "35d9da2bce3a9f80743c97721d02979de54b474765e8dc081176b0d795155bcf"
+    },
+    {
+      "path": "InversionCriticalM3/DecyclingMatrix.lean",
+      "source_sha256": "fa18071f3d2bc8300035cc7af40ddeadca94181c6cff2a3d9dd3c1efd562fa40",
+      "source_lines": 2454,
+      "reader_sha256": "fa18071f3d2bc8300035cc7af40ddeadca94181c6cff2a3d9dd3c1efd562fa40",
+      "reader_lines": 2454,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "10eb78b4663ab6e0bde2a67dd5ef9b39c0c23326e74999d3595292f157564b4e"
+    },
+    {
+      "path": "InversionCriticalM3/DijoinLowerBound.lean",
+      "source_sha256": "15593e70fc0d3fddf169f44dafa8dbb12e17baec66dd0839cdfab79d4101b7b1",
+      "source_lines": 699,
+      "reader_sha256": "15593e70fc0d3fddf169f44dafa8dbb12e17baec66dd0839cdfab79d4101b7b1",
+      "reader_lines": 699,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c8bea1eb31cc40b8cd0013f11b7b70a75bf547f8df54d7296b903fdc9d9ecffa"
+    },
+    {
+      "path": "InversionCriticalM3/ExactM3Bridge.lean",
+      "source_sha256": "d0092829167fecb59779fd0a83f69b2582ff379e1066116f7caf2b6133e6754b",
+      "source_lines": 442,
+      "reader_sha256": "d0092829167fecb59779fd0a83f69b2582ff379e1066116f7caf2b6133e6754b",
+      "reader_lines": 442,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6ac92a733c5565d143422539dea97f4dc01d8ace500dce2307d071133039026c"
+    },
+    {
+      "path": "InversionCriticalM3/K1Automaton.lean",
+      "source_sha256": "2d3404e3198e0fe8f28b87709881dab563f65928b5118879fa6377d1f1d13eca",
+      "source_lines": 993,
+      "reader_sha256": "2d3404e3198e0fe8f28b87709881dab563f65928b5118879fa6377d1f1d13eca",
+      "reader_lines": 993,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b7862bde8760aba17925bdaddf9a0503b5b75c1203aff88563936b78890836c6"
+    },
+    {
+      "path": "InversionCriticalM3/R22JoinLowerBound.lean",
+      "source_sha256": "ca65a32ae72a4c6ef33f7599173d97bdfc5db199a3f4ed32092cd4b427a141e1",
+      "source_lines": 618,
+      "reader_sha256": "ca65a32ae72a4c6ef33f7599173d97bdfc5db199a3f4ed32092cd4b427a141e1",
+      "reader_lines": 618,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a5b486fc8945eda6cdede2729aa9cd8dba58b5239a91db725425a397d941cc45"
+    },
+    {
+      "path": "InversionCriticalM3/SmallCasesAndT10.lean",
+      "source_sha256": "1578379423a58b1e78e02185d91c8235dac87963ffeae4a0ebdc4ecea4a6d3f1",
+      "source_lines": 1260,
+      "reader_sha256": "1578379423a58b1e78e02185d91c8235dac87963ffeae4a0ebdc4ecea4a6d3f1",
+      "reader_lines": 1260,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6e63d995365f27de757b5a04015a1c4eeb2521a91093216154d76490fe135276"
+    },
+    {
+      "path": "InversionCriticalM3/Verify.lean",
+      "source_sha256": "43ddff96cda19cd335825fa91604a5a40427a1a2c63311a984a09a90c2dc5dc0",
+      "source_lines": 464,
+      "reader_sha256": "43ddff96cda19cd335825fa91604a5a40427a1a2c63311a984a09a90c2dc5dc0",
+      "reader_lines": 464,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5d9a3a48c0c29589ab4598e4fac7a916556552e9680cb1410f8d6d8471192f0e"
+    },
     {
       "path": "InversionCriticalM3/fidelity.json",
       "source_sha256": "6e26278109a76316df063d9e2c2165e8d20e7917c1dbb317475888aaea027a82",
       "source_lines": 1299,
-      "reader_sha256": "5061ac8a115fe760352e823e69748c4d3ac5d63c985a4d573bba90ea42b3da52",
-      "reader_lines": 1139,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "56d84eab33a70e2aec6ce44acefd50d31078f43b2ffe8ee5f4bbe3a16b0414c8",
+      "reader_lines": 1140,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "InversionCriticalM3/receipt.json",
-      "source_sha256": "a01342739f20c06cd7eb78837186afc984617799d750c93ee19fd7d5cfd469b9",
-      "source_lines": 5832,
-      "reader_sha256": "ccda43d3a252ec5d3c5effd50724467a28ea5f4ba17007ea58b6c166ebd92134",
+      "source_sha256": "ac09be194f60460fc33e10b3d381f81aea366f84c01eb42f121d562a7ece1bbb",
+      "source_lines": 5835,
+      "reader_sha256": "6affb90fdbda72c6a04e6687e959f098da9e4e0fa5eb6b3a3105e916f15af485",
       "reader_lines": 5648,
       "summary": "standalone reader metadata export"
     },
@@ -22,9 +103,9 @@
       "path": "README.md",
       "source_sha256": "4e86cac0eb7bf1c1fcd09bd73d77f39c10e8d3c576f8034a29e0576998c93a56",
       "source_lines": 29,
-      "reader_sha256": "f0e4cd9de2005e78b1d37a3cdbb5ea5cf9e60a10b942a7c770976fa399705023",
+      "reader_sha256": "10ede3d56880ce82abc14fc1aa3fbd0908871c97a8d5fe48da4b216307ba249b",
       "reader_lines": 31,
-      "summary": "reader checksum note added"
+      "summary": "standalone reader metadata export; reader checksum note added"
     }
   ]
 }

@@ -870,8 +870,12 @@ theorem invNum_iso {V₁ : Type u} {V₂ : Type v} [Fintype V₁] [Fintype V₂]
 def IsBound {V : Type u} (k : ℕ) (T : Tournament V) : Prop :=
   ¬ HasInvLe T k ∧ ∀ v : V, HasInvLe (T.delete v) k
 
-/-- A finite tournament `T` is **`k`-inversion-critical** (`T ∈ IC_k`) iff `inv(T) = k` and
-every one-vertex deletion `T - v` has `inv(T - v) ≤ k - 1`. -/
+/-- Internal helper for **`k`-inversion-criticality** (`T ∈ IC_k` for `k ≥ 1`):
+`inv(T) = k` and every one-vertex deletion `T - v` satisfies `HasInvLe (T.delete v) (k - 1)`.
+For `k ≥ 1`, this coincides with the strict-deletion predicate `IsCritical` in `Challenge.lean`
+(`inv(T) = k` and every deletion has `inv < k`). At `k = 0`, truncated `ℕ` subtraction
+`0 - 1 = 0` makes every finite acyclic tournament satisfy `IsInvCritical 0 T`; all
+maximum-order interpretations and theorems (`maxInvCriticalOrder`) restrict to `1 ≤ k`. -/
 def IsInvCritical {V : Type u} [Fintype V] (k : ℕ) (T : Tournament V) : Prop :=
   invNum T = k ∧ ∀ v : V, HasInvLe (T.delete v) (k - 1)
 
