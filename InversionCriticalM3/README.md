@@ -60,18 +60,18 @@ Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of the inversio
 
 ## File Layout
 
-- `lean/InversionCriticalM3.lean` — Root library importing all ten modules.
-- `lean/InversionCriticalM3/Basic.lean` — Tournaments, GF(2) inversion labels, acyclicity equivalences, `+2` bound, `invNum`, `IsBound`, `IsInvCritical` (`46` declarations).
-- `lean/InversionCriticalM3/WordEncoding.lean` — Word encoding `T(W)`, `wordLang k`, `(P2)+(P3)`, and `2^(k + 3 * 4^k)`-state NFA `N_k` (`17` declarations).
-- `lean/InversionCriticalM3/UpperBound.lean` — General residual / up-set strict chain theorem, all-`k` upper bounds (`m_4 ≤ 2^195 + 1`), subtournament decidability (`13` declarations).
-- `lean/InversionCriticalM3/DijoinLowerBound.lean` — `[C_3]_k`, Pouzet–Si Kaddour–Thatte Theorem 3.7, `maxInvCriticalOrder`, `maxBoundOrder`, and unconditional `3k ≤ m_k ≤ 2^(k-1+3*4^(k-1)) + 1` sandwich (`24` declarations).
-- `lean/InversionCriticalM3/SmallCasesAndT10.lean` — `k = 0` (`m_1 = 3`), BBBP's `V5`, unconditional pure-kernel `T10` 3-criticality (`10 ≤ m_3`), and all 4 structural invariants (`46` declarations).
-- `lean/InversionCriticalM3/K1Automaton.lean` — Unconditional pure-kernel certification of the 125-state subset DFA and 32-state quotient DFA of `L_1` (language equivalence) and an exhaustive minimal-non-word DFS, proving `m_2 = 6` and `inv ≤ 3` Conjecture 11 (`9` declarations).
-- `lean/InversionCriticalM3/ExactM3Bridge.lean` — Unconditional Conjecture 11 equivalences and Aubian et al. `f_T` bounds, plus minimal `L_2`-only `FiniteAutomatonCensusHyp` bridge to `m_3 = 10` and `inv ≤ 4` Conjecture 11 (`23` declarations).
-- `lean/InversionCriticalM3/DecyclingMatrix.lean` — Joins, GF(2) decycling matrices, `tmr`, `PropertyZ`, `StarProp`, Schur complements, alternating rank parity, Lempel's theorem, algebraic `StarProp` proof, Projection Lemma 1, and Join Lemma 2 (`66` declarations).
-- `lean/InversionCriticalM3/R22JoinLowerBound.lean` — `T10` hyperbolic realization, `StarProp` controls, general iterated-join criticality, iterated-join theorem, and `5(k - 1) ≤ m_k` for all odd `k ≥ 3` (`25` declarations).
-- `lean/InversionCriticalM3/T13Critical.lean` — Pure-kernel `T13` verification (`invNum T13 = 4`, `tmr T13 = 4`, `invNum (T13 - v) = 3`), `13 ≤ m_4`, non-overfullness (`¬ IsOverfull T13`), and `3k + 1 ≤ m_k` for all `k ≥ 4` (`32` declarations).
-- `lean/InversionCriticalM3/Verify.lean` — Complete `#print axioms` audit of `422` declarations: the `301` public `theorem` and `lemma` declarations of the proof modules above plus the `121` declarations of `MainTheorems.lean` (`missing = []`, `extra = []`, `dups = []`).
+- `InversionCriticalM3.lean` — Root library importing all ten modules.
+- `InversionCriticalM3/Basic.lean` — Tournaments, GF(2) inversion labels, acyclicity equivalences, `+2` bound, `invNum`, `IsBound`, `IsInvCritical` (`46` declarations).
+- `InversionCriticalM3/WordEncoding.lean` — Word encoding `T(W)`, `wordLang k`, `(P2)+(P3)`, and `2^(k + 3 * 4^k)`-state NFA `N_k` (`17` declarations).
+- `InversionCriticalM3/UpperBound.lean` — General residual / up-set strict chain theorem, all-`k` upper bounds (`m_4 ≤ 2^195 + 1`), subtournament decidability (`13` declarations).
+- `InversionCriticalM3/DijoinLowerBound.lean` — `[C_3]_k`, Pouzet–Si Kaddour–Thatte Theorem 3.7, `maxInvCriticalOrder`, `maxBoundOrder`, and unconditional `3k ≤ m_k ≤ 2^(k-1+3*4^(k-1)) + 1` sandwich (`24` declarations).
+- `InversionCriticalM3/SmallCasesAndT10.lean` — `k = 0` (`m_1 = 3`), BBBP's `V5`, unconditional pure-kernel `T10` 3-criticality (`10 ≤ m_3`), and all 4 structural invariants (`46` declarations).
+- `InversionCriticalM3/K1Automaton.lean` — Unconditional pure-kernel certification of the 125-state subset DFA and 32-state quotient DFA of `L_1` (language equivalence) and an exhaustive minimal-non-word DFS, proving `m_2 = 6` and `inv ≤ 3` Conjecture 11 (`9` declarations).
+- `InversionCriticalM3/ExactM3Bridge.lean` — Unconditional Conjecture 11 equivalences and Aubian et al. `f_T` bounds, plus minimal `L_2`-only `FiniteAutomatonCensusHyp` bridge to `m_3 = 10` and `inv ≤ 4` Conjecture 11 (`23` declarations).
+- `InversionCriticalM3/DecyclingMatrix.lean` — Joins, GF(2) decycling matrices, `tmr`, `PropertyZ`, `StarProp`, Schur complements, alternating rank parity, Lempel's theorem, algebraic `StarProp` proof, Projection Lemma 1, and Join Lemma 2 (`66` declarations).
+- `InversionCriticalM3/R22JoinLowerBound.lean` — `T10` hyperbolic realization, `StarProp` controls, general iterated-join criticality, iterated-join theorem, and `5(k - 1) ≤ m_k` for all odd `k ≥ 3` (`25` declarations).
+- `InversionCriticalM3/T13Critical.lean` — Pure-kernel `T13` verification (`invNum T13 = 4`, `tmr T13 = 4`, `invNum (T13 - v) = 3`), `13 ≤ m_4`, non-overfullness (`¬ IsOverfull T13`), and `3k + 1 ≤ m_k` for all `k ≥ 4` (`32` declarations).
+- `InversionCriticalM3/Verify.lean` — Complete `#print axioms` audit of `422` declarations: the `301` public `theorem` and `lemma` declarations of the proof modules above plus the `121` declarations of `MainTheorems.lean` (`missing = []`, `extra = []`, `dups = []`).
 - `InversionCriticalM3/receipt.json` — Fail-closed verification receipt (`status: "PASS"`, `declarations_verified: 422`, `allow_native_decide: false`; see the pinned receipt file for exact verification digests).
 
 ## Unconditional vs Parameterized Theorem Mapping

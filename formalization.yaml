@@ -13,7 +13,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "cs.FL"]
-  msc2020: ["05C20", "05C35", "05C75", "68Q45", "68V20"]
+  msc2020: ["05C20", "05C35", "05C75", "68Q45"]
 
 sources:
   - title: "Inversion-Critical Tournaments: Conditional m_3 = 10 (via L_2 Census), Doubly-Exponential All-k Bounds, Odd-k m_k >= 5(k - 1), and T_13 (m_4 >= 13)"
@@ -135,15 +135,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and a local kernel-level specification comparison; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level specification comparison recorded in InversionCriticalM3/receipt.json. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level specification comparison recorded in InversionCriticalM3/receipt.json performed local mechanical proof checking. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None for the 6 unconditional main results and the general census-bridge theorems; the concrete L_2 minimal-DFA census at k = 2 (CensusBound 2 9: 18,237 minimal DFA states, 161,956 minimal non-words) is passed explicitly as a theorem hypothesis rather than re-executed inside the Lean kernel."
 
@@ -151,7 +150,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via InversionCriticalM3/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review through the Palomar submission pipeline take place after registry submission and have not yet been performed on this revision. An automated statement-fidelity assessment mapped the 70 formal Lean theorem statements against their informal mathematical statements; the pinned InversionCriticalM3/fidelity.json records the claim-mapping ledger, non-vacuity witness references (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked via InversionCriticalM3/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review through the Palomar submission pipeline take place after registry submission and have not yet been performed on this revision. An automated statement-fidelity assessment mapped the 70 formal Lean theorem statements against their informal mathematical statements; the pinned InversionCriticalM3/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "InversionCriticalM3.Statement"
