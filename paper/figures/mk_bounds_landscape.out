@@ -1,0 +1,8 @@
+FIGURE: mk_bounds_landscape.png
+DPI: 300
+EXACT_K1_3: [3, 6, 10]
+ODD_K_LB_3_5_7_9: [10, 20, 30, 40]
+EVEN_K_LB_4_6_8: [13, 19, 25]
+NFA_EXPS_K1_5: [3, 13, 50, 195, 772]
+DING_KOTLOV_K1_5: [4, 9, 25, 81, 289]
+STATUS: OK

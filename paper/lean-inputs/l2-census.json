@@ -1,0 +1,41 @@
+{
+  "source": "External L_2 DFA minimal non-word census and OEIS A000568 isomorphism counts",
+  "k": 2,
+  "alphabet_size": 8,
+  "nfa_exponent": 50,
+  "subset_dfa_states": 720067,
+  "subset_dfa_width": 530,
+  "minimal_dfa_states": 18237,
+  "dag_depth": 11,
+  "min_nonwords_total": 161956,
+  "max_min_nonword_length": 9,
+  "ic3_classes_total": 1328,
+  "ic3_overfull_total": 293,
+  "ic3_non_overfull_total": 1035,
+  "random_words_checked": 258902,
+  "random_min_words_found": 200000,
+  "random_walks_extra": 58902,
+  "by_order": [
+    {"n": 2, "all_tournaments": 1, "i2_classes": 1, "words": 0, "ic3_classes": 0, "ic3_overfull": 0},
+    {"n": 3, "all_tournaments": 2, "i2_classes": 2, "words": 0, "ic3_classes": 0, "ic3_overfull": 0},
+    {"n": 4, "all_tournaments": 4, "i2_classes": 4, "words": 0, "ic3_classes": 0, "ic3_overfull": 0},
+    {"n": 5, "all_tournaments": 12, "i2_classes": 12, "words": 0, "ic3_classes": 0, "ic3_overfull": 0},
+    {"n": 6, "all_tournaments": 56, "i2_classes": 56, "words": 0, "ic3_classes": 0, "ic3_overfull": 0},
+    {"n": 7, "all_tournaments": 456, "i2_classes": 434, "words": 7700, "ic3_classes": 22, "ic3_overfull": 0},
+    {"n": 8, "all_tournaments": 6880, "i2_classes": 3988, "words": 150712, "ic3_classes": 1235, "ic3_overfull": 280},
+    {"n": 9, "all_tournaments": 191536, "i2_classes": 30995, "words": 3504, "ic3_classes": 70, "ic3_overfull": 12},
+    {"n": 10, "all_tournaments": 9733056, "i2_classes": 198377, "words": 40, "ic3_classes": 1, "ic3_overfull": 1},
+    {"n": 11, "all_tournaments": 903753248, "i2_classes": null, "words": 0, "ic3_classes": 0, "ic3_overfull": 0}
+  ],
+  "t10_permutation_matrix_space": 3712262400,
+  "odd_k_c_check": {
+    "t10_2_n": 20,
+    "t10_2_nodes": 157806,
+    "t10_3_n": 30,
+    "t10_3_nodes": 56640662,
+    "t13_m1_n": 16,
+    "t13_m1_nodes": 181088,
+    "t13_m2_n": 19,
+    "t13_m2_nodes": 5486561
+  }
+}

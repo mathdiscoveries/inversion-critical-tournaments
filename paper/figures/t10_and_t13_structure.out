@@ -1,0 +1,7 @@
+FIGURE: t10_and_t13_structure.png
+DPI: 300
+T10_BACK_ARCS: 6
+T13_BACK_ARCS: 18
+T10_LEAN_MODULES: SmallCasesAndT10.lean + R22JoinLowerBound.lean
+T13_LEAN_MODULE: T13Critical.lean
+STATUS: OK
