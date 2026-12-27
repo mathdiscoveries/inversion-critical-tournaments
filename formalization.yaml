@@ -121,6 +121,151 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Direct antecedent cited in the companion paper for Lemma 26 (inv(C_3 -> T_13) = 5): Theorem 1.7 proves inv(C_3 -> D) = inv(D) + 1 whenever inv(D) is even. Lean proves the concrete T_13 instance directly as invEq_dijoin_C3_T13 without importing the general theorem."
+  - title: "On the state complexity of closures and interiors of regular languages with subwords and superwords"
+    authors:
+      - "P. Karandikar"
+      - "M. Niewerth"
+      - "Ph. Schnoebelen"
+    id: "https://arxiv.org/abs/1406.0690"
+    type: paper
+    location: "Theoret. Comput. Sci. 610 (2016), 91-107; https://doi.org/10.1016/j.tcs.2015.09.028"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Adapted in the written proof. The written proof of Lemma 13 and the external L_2 census keep only the minimal members of each set of states, as the proof of Proposition 5.1 of this work does for interiors of languages. The Lean goes its own way: for k = 1 InversionCriticalM3/K1Automaton.lean checks a given 125-state automaton against L_1 with its own monotonicity lemma, and it takes the L_2 census as a hypothesis. Recorded reading: full text OA PDF read (28 pp.). The theorems of this work are not formalized in Lean."
+  - title: "Subgraph complementation and minimum rank"
+    authors:
+      - "C. Buchanan"
+      - "C. Purcell"
+      - "P. Rombach"
+    id: "https://arxiv.org/abs/2101.06180"
+    type: paper
+    location: "Electron. J. Combin. 29(1) (2022), #P1.38; https://doi.org/10.37236/10383"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Finite F_2-complementation obstructions for undirected graphs, by forbidden induced subgraphs. Recorded reading: full text read (21 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "On the minimum number of inversions to make a digraph k-(arc-)strong"
+    authors:
+      - "J. Duron"
+      - "F. Havet"
+      - "F. Hörsch"
+      - "C. Rambaud"
+    id: "https://arxiv.org/abs/2303.11719"
+    type: paper
+    location: "J. Graph Theory 111(2) (2026), 31-62; https://doi.org/10.1002/jgt.23290"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Inversions that make a digraph k-strong or k-arc-strong, a different target from acyclicity. Recorded reading: full text OA PDF read (33 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "On tournament inversion"
+    authors:
+      - "R. Yuster"
+    id: "https://arxiv.org/abs/2312.01910"
+    type: paper
+    location: "J. Graph Theory 110(1) (2025), 82-91; https://doi.org/10.1002/jgt.23251"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Inversions of bounded size in tournaments, a variant of the unrestricted inversion number used here. Recorded reading: full text OA PDF read (16 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Lettericity of graphs: an FPT algorithm and a bound on the size of obstructions"
+    authors:
+      - "Bogdan Alecu"
+      - "Mamadou Moustapha Kanté"
+      - "Vadim Lozin"
+      - "Viktor Zamaraev"
+    id: "https://arxiv.org/abs/2402.12559"
+    type: paper
+    location: "arXiv:2402.12559 (2024)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Bounds on the size of obstructions for graphs of bounded lettericity (Theorems 10 and 17). Recorded reading: full text (Theorem 10, p. 7, and Theorem 17, p. 15), in the logged prior-work search of December 26, 2026. Not cited in the companion paper; not formalized in Lean."
+  - title: "Problems from BCC30"
+    authors:
+      - "P. J. Cameron (ed.)"
+    id: "https://arxiv.org/abs/2409.07216"
+    type: paper
+    location: "arXiv:2409.07216 (2024)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Problem 30.2 concerns additivity of the inversion number of dijoins. Recorded reading: full text OA PDF read (Problem 30.2, p. 2; 18 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Making an oriented graph acyclic using inversions of bounded or prescribed size"
+    authors:
+      - "J. Bang-Jensen"
+      - "F. Havet"
+      - "F. Hörsch"
+      - "C. Rambaud"
+      - "A. Reinald"
+      - "C. Silva"
+    id: "https://arxiv.org/abs/2511.22562"
+    type: paper
+    location: "arXiv:2511.22562 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Inversions of bounded or prescribed size, a variant of the unrestricted inversion number used here. Recorded reading: full text OA PDF read (38 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Triangular cutoff threshold for the inversion walk on tournaments and the state space of restricted inversions"
+    authors:
+      - "J. Ai"
+    id: "https://arxiv.org/abs/2603.01368"
+    type: paper
+    location: "arXiv:2603.01368 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Mixing-time cutoff for the inversion walk on tournaments. Recorded reading: full text PDF read (Sec. 1, Thm. 1.1; 15 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Parameterized algorithms for k-Inversion"
+    authors:
+      - "D. Antony"
+      - "L. S. Chandran"
+      - "D. Jacob"
+      - "R. B. Sandeep"
+    id: "https://arxiv.org/abs/2604.05528"
+    type: paper
+    location: "IWOCA 2026; preprint"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. An adapted compression algorithm for weight-restricted k-inversion on tournaments and a dynamic program for bounded treewidth, without a bound on m_k. Recorded reading: full text OA PDF read (Sec. 1-2 & Refs., Thm. 1-3; 22 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "The inversion number of a path-reversed tournament: Resolving a conjecture of Belkhechine, Bouaziz, Boudabbous, and Pouzet"
+    authors:
+      - "Y. Mao"
+    id: "https://arxiv.org/abs/2607.13829"
+    type: paper
+    location: "arXiv:2607.13829 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. The inversion number of path-reversed tournaments. Recorded reading: full text OA PDF read (8 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Inverting dependently random tournaments"
+    authors:
+      - "K. Williams"
+    id: "https://arxiv.org/abs/2610.30185"
+    type: paper
+    location: "arXiv:2610.30185 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. A probabilistic proof that the inversion number is not additive for dijoins of large random tournaments. Recorded reading: full text read (5 pp., Thm. 3). Cited in the companion paper; not formalized in Lean."
+  - title: "Inversions in tournaments"
+    authors:
+      - "M. Pouzet"
+    id: "https://gaa.sciencesconf.org/data/pages/Pouzet.pdf"
+    type: paper
+    location: "Conference abstract dated 8 October 2018"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Asks for an explicit upper bound on the order of the obstructions. Recorded reading: full text read (1 p.). Cited in the companion paper; not formalized in Lean."
+  - title: "Linear automaton transformations"
+    authors:
+      - "A. Nerode"
+    id: "https://doi.org/10.1090/S0002-9939-1958-0135681-9"
+    type: paper
+    location: "Proc. Amer. Math. Soc. 9(4) (1958), 541-544"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Adapted in the written proof. The written proof of Lemma 13 and the external L_2 census minimize their automata by merging states that accept the same continuations, the equivalence for which the companion paper cites this work. The Lean goes its own way: for k = 1 InversionCriticalM3/K1Automaton.lean checks an explicit map onto a 32-state automaton and does not prove that automaton minimal, and it takes the L_2 census as a hypothesis. Recorded reading: full text read (4 pp., AMS Open Archive). The theorems of this work are not formalized in Lean."
+  - title: "On minimal rank over finite fields"
+    authors:
+      - "G. Ding"
+      - "A. Kotlov"
+    id: "https://doi.org/10.13001/1081-3810.1231"
+    type: paper
+    location: "Electron. J. Linear Algebra 15 (2006), 210-214"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Vertex bounds for forbidden induced subgraphs of F_2-minrank at most k in undirected graphs (Theorems 3.1 and 3.2). Recorded reading: full text read (5 pp., Diamond OA ELA). Cited in the companion paper; not formalized in Lean."
 
 related_formalizations: []
 
