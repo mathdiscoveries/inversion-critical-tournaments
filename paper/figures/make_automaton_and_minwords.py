@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Figure 4: Automaton compression (k = 0, 1, 2) and IC_3 census.
+"""Generate Figure 3: Automaton compression (k = 0, 1, 2) and IC_3 census.
 
 Panel (a): Log-scale reduction from NFA state count |Q_k| to antichain subset
   DFA, minimal DFA, acyclic non-loop DAG depth, and longest minimal non-word.
@@ -24,7 +24,7 @@ DEFAULT_OUT = HERE.joinpath('automaton_and_minwords.out')
 
 
 def build_figure(png_path, out_path):
-    """Render Figure 4 at 300 DPI and write deterministic .out receipt."""
+    """Render Figure 3 at 300 DPI and write deterministic .out receipt."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.4), dpi=300)
     fig.patch.set_facecolor('white')
 
@@ -43,11 +43,11 @@ def build_figure(png_path, out_path):
 
     ax1.plot(
         xs, y0, color='#0F766E', marker='o', ms=6.6, lw=2.0,
-        label='$k = 0$ ($L_0$, pure-kernel Lean 4)', zorder=3,
+        label='$k = 0$ ($L_0$, computed by compute.py)', zorder=3,
     )
     ax1.plot(
         xs, y1, color='#15803D', marker='s', ms=6.6, lw=2.1,
-        label='$k = 1$ ($L_1$, pure-kernel Lean 4)', zorder=4,
+        label='$k = 1$ ($L_1$, computed by compute.py)', zorder=4,
     )
     ax1.plot(
         xs, y2, color='#B45309', marker='D', ms=6.8, lw=2.2,
@@ -197,7 +197,7 @@ def build_figure(png_path, out_path):
 def build_parser():
     """Build CLI parser with single-letter aliases."""
     parser = argparse.ArgumentParser(
-        description='Generate Figure 4 (automaton compression & IC_3 census).'
+        description='Generate Figure 3 (automaton compression & IC_3 census).'
     )
     parser.add_argument(
         '-p', '--png', default=str(DEFAULT_PNG),

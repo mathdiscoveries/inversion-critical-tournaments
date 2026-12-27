@@ -6,11 +6,12 @@ These are the programs of the paper, with the files they read and write. The Lea
 | --- | --- | --- | --- |
 | `paper/cert/l2_dfa_census.c` | Deterministic from-scratch C verifier for CensusBound(2, 9): 1. | Section 4 | not run for this page |
 | `paper/cert/replay_l2_census.sh` | Deterministic replay of the L_2 DFA minimal non-word census (CensusBound 2 9). | Sections 4, 7 | not run for this page |
-| `paper/compute.py` | Hermetic exact replay for inversion-critical-tournaments. | Sections 3, 4, 7 | 19 s |
-| `paper/figures/make_automaton_and_minwords.py` | Generate Figure 4: Automaton compression (k = 0, 1, 2) and IC_3 census. | not named in the text | 22 s |
-| `paper/figures/make_hero_inversion_critical.py` | Generate wide horizontal hero banner (3.8:1 aspect) for inversion-critical-tournaments. | not named in the text | 5 s |
-| `paper/figures/make_mk_bounds_landscape.py` | Generate Figure 3: Bounds landscape on m_k and Ding-Kotlov benchmark. | not named in the text | 7 s |
-| `paper/figures/make_t10_and_t13_structure.py` | Generate Figure 2: Structural diagrams of extremal T10 and non-overfull T13. | not named in the text | 5 s |
+| `paper/compute.py` | Hermetic exact replay for inversion-critical-tournaments. | Sections 3, 4, 7 | 4 s |
+| `paper/figures/make_automaton_and_minwords.py` | Generate Figure 3: Automaton compression (k = 0, 1, 2) and IC_3 census. | not named in the text | 2 s |
+| `paper/figures/make_hero_inversion_critical.py` | Generate wide horizontal hero banner (3.8:1 aspect) for inversion-critical-tournaments. | not named in the text | 1 s |
+| `paper/figures/make_mk_bounds_landscape.py` | Generate Figure 2: Bounds landscape on m_k and Ding-Kotlov benchmark. | not named in the text | 2 s |
+| `paper/figures/make_t10_and_t13_structure.py` | Generate Figure 1: Structural diagrams of extremal T10 and non-overfull T13. | not named in the text | 1 s |
+| `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
 
@@ -28,14 +29,7 @@ Programs of which more than a comment is changed:
 
 - `compute.py`: a copy; the checksums that it expects are those of the copies here. SHA-256 of the original: `886dd77c27de28065b70f28613136b1c74a14ee83e6381bae6c9e9134cd3362b`; of this copy: `d0e30351ceff131568c69478173499ef62406e91c36dbe998722022c393b70cc`.
 
-## What was run again, and what was not
-
-On 25 December 2026, on a Linux machine:
-
-- `cert/replay_l2_census.sh` with `cert/l2_dfa_census.c` ran in full in 40 seconds and gave the recorded numbers again. The census of the 18,237 states, on which the largest order m_3 = 10 rests, comes from it and is not proved in Lean.
-- `compute.py` ran in full and gave the recorded numbers again.
-
-These files belong to the edition 2026-12-21-v7 of the paper.
+These files belong to the edition 2026-12-26-v8 of the paper.
 
 ## Checksums
 

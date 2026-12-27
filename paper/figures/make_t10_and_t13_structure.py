@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Figure 2: Structural diagrams of extremal T10 and non-overfull T13.
+"""Generate Figure 1: Structural diagrams of extremal T10 and non-overfull T13.
 
 Panel (a): T10 AAABBAABBB interleaving of two V5 copies, 6 backward arcs,
   hyperbolic-plane labelling, and pure-kernel Lean 4 invariants (including
@@ -257,7 +257,7 @@ def draw_t13_panel(ax):
 
 
 def build_figure(png_path, out_path):
-    """Render Figure 2 at 300 DPI and write deterministic .out receipt."""
+    """Render Figure 1 at 300 DPI and write deterministic .out receipt."""
     fig = plt.figure(figsize=(12.8, 5.9), dpi=300)
     gs = fig.add_gridspec(1, 2, width_ratios=[1.16, 1.0], wspace=0.14)
     ax_a = fig.add_subplot(gs[0, 0])
@@ -284,7 +284,7 @@ def build_figure(png_path, out_path):
 def build_parser():
     """Build CLI parser with single-letter aliases."""
     parser = argparse.ArgumentParser(
-        description='Generate Figure 2 (T10 and T13 structure).'
+        description='Generate Figure 1 (T10 and T13 structure).'
     )
     parser.add_argument(
         '-p', '--png', default=str(DEFAULT_PNG),

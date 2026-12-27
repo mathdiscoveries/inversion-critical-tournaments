@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Figure 3: Bounds landscape on m_k and Ding-Kotlov benchmark.
+"""Generate Figure 2: Bounds landscape on m_k and Ding-Kotlov benchmark.
 
 Panel (a): Exact values (k <= 3) and pure-kernel Lean 4 linear lower bounds
   [C3]_k (3k), [T13, C3^{k-4}] (3k+1), and [T10]_j (5(k-1) for odd k >= 3).
@@ -24,7 +24,7 @@ DEFAULT_OUT = HERE.joinpath('mk_bounds_landscape.out')
 
 
 def build_figure(png_path, out_path):
-    """Render Figure 3 at 300 DPI and write deterministic .out receipt."""
+    """Render Figure 2 at 300 DPI and write deterministic .out receipt."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.4), dpi=300)
     fig.patch.set_facecolor('white')
 
@@ -204,7 +204,7 @@ def build_figure(png_path, out_path):
 def build_parser():
     """Build CLI parser with single-letter aliases."""
     parser = argparse.ArgumentParser(
-        description='Generate Figure 3 (m_k bounds landscape).'
+        description='Generate Figure 2 (m_k bounds landscape).'
     )
     parser.add_argument(
         '-p', '--png', default=str(DEFAULT_PNG),
