@@ -24,7 +24,7 @@ sources:
     location: "https://mathdiscoveries.org/results/inversion-critical-tournaments"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them (6 of 8 main results unconditionally in pure-kernel Lean 4 and 2 of 8 L_2-census results as explicit parameterized bridges). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing 8 main results and 17 supporting statements, and the Lean work formalizes them (6 of the 8 main results unconditionally in pure-kernel Lean 4 and the other 2 as explicit parameterized bridges that assume a census bound CensusBound k b, supplied at (2, 9) by the external L_2 census). Some of the 70 statements listed for comparison are Lean generalizations or supporting facts that the paper does not state in that form. For example, isCritical_dijoinPow_of_tmr_two treats every qualifying factor O, and Theorem 7 of the paper treats T_10. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Invertibility of digraphs and tournaments"
     authors:
       - "N. Alon"
@@ -37,7 +37,7 @@ sources:
     location: "SIAM J. Discrete Math. 38 (2024); preprint"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Sec. 1, Thms. 4-6, Sec. 6.1: Question 4 on m_k (k >= 3), Conjecture 11 on vertex deletion, Lemma 10 finite-state scan, and forbidden-subtournament criterion for I_j."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Cited in Sections 1, 2, 4 and 5 of the companion paper: Question 4 on m_k (k >= 3), Conjecture 11 on vertex deletion, Lemma 10 finite-state scan, and forbidden-subtournament criterion for I_j."
   - title: "On the inversion number of oriented graphs"
     authors:
       - "J. Bang-Jensen"
@@ -48,8 +48,8 @@ sources:
     location: "Discrete Math. Theor. Comput. Sci. 23:2 (2022), #8; preprint"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Sec. 1, Thms. 1 and 5, Sec. 6.1: Problem 1.14 asking to describe IC_k or bound m_k (\"There is no upper bound on m_k so far\")."
-  - title: "A note on the invertibility of oriented graphs"
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Cited in Section 1 of the companion paper: Problem 1.14 asking to describe IC_k or bound m_k (\"There is no upper bound on m_k so far\")."
+  - title: "A note on inverting the dijoin of oriented graphs"
     authors:
       - "N. Behague"
       - "T. Johnston"
@@ -60,7 +60,7 @@ sources:
     location: "Electron. J. Combin. 32(1) (2025); preprint"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Sec. 1, Sec. 2.2, Sec. 6.1: introduction of tournament minimum rank (tmr) over F_2."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Cited in Sections 2 and 3 of the companion paper: introduction of tournament minimum rank (tmr) over F_2."
   - title: "On the Boolean dimension of a graph and other related parameters"
     authors:
       - "M. Pouzet"
@@ -71,7 +71,7 @@ sources:
     location: "Discrete Math. Theor. Comput. Sci. 23:2 (2022), #5; preprint"
     relationship: formalizes
     author_endorsement: not-contacted
-    note: "The paper proves Theorem 3.7 (the k-fold dijoin [C_3]_k of 3-cycles has inversion number k). InversionCriticalM3/DijoinLowerBound.lean formalizes that theorem, following the Section 3.3 construction and the lower-bound argument of Claims 3.9-3.11, and uses it for the all-k lower bound on m_k. The paper's Question 3.4 on inversion-critical tournaments is one of the questions this package addresses."
+    note: "The paper proves Theorem 3.7 (the k-fold dijoin [C_3]_k of 3-cycles has inversion number k). InversionCriticalM3/DijoinLowerBound.lean formalizes that theorem, following the Section 3.3 construction and the lower-bound argument of Claims 3.9-3.11, and uses it for the all-k lower bound on m_k. The paper's Question 3.4 asks for the maximum order of a bound of I_m (maxBoundOrder in this package), which is one of the questions this package addresses."
   - title: "A case of the dijoin conjecture on inverting oriented graphs"
     authors:
       - "N. Behague"
@@ -121,84 +121,6 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Direct antecedent cited in the companion paper for Lemma 26 (inv(C_3 -> T_13) = 5): Theorem 1.7 proves inv(C_3 -> D) = inv(D) + 1 whenever inv(D) is even. Lean proves the concrete T_13 instance directly as invEq_dijoin_C3_T13 without importing the general theorem."
-  - title: "On the state complexity of closures and interiors of regular languages with subwords and superwords"
-    authors:
-      - "P. Karandikar"
-      - "M. Niewerth"
-      - "Ph. Schnoebelen"
-    id: "https://arxiv.org/abs/1406.0690"
-    type: paper
-    location: "Theoret. Comput. Sci. 610 (2016), 91-107; https://doi.org/10.1016/j.tcs.2015.09.028"
-    relationship: adapts
-    author_endorsement: not-contacted
-    note: "Adapted in the written proof. The written proof of Lemma 13 and the external L_2 census keep only the minimal members of each set of states, as the proof of Proposition 5.1 of this work does for interiors of languages. The Lean goes its own way: for k = 1 InversionCriticalM3/K1Automaton.lean checks a given 125-state automaton against L_1 with its own monotonicity lemma, and it takes the L_2 census as a hypothesis. Recorded reading: full text OA PDF read (28 pp.). The theorems of this work are not formalized in Lean."
-  - title: "Subgraph complementation and minimum rank"
-    authors:
-      - "C. Buchanan"
-      - "C. Purcell"
-      - "P. Rombach"
-    id: "https://arxiv.org/abs/2101.06180"
-    type: paper
-    location: "Electron. J. Combin. 29(1) (2022), #P1.38; https://doi.org/10.37236/10383"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Background source. Finite F_2-complementation obstructions for undirected graphs, by forbidden induced subgraphs. Recorded reading: full text read (21 pp.). Cited in the companion paper; not formalized in Lean."
-  - title: "On the minimum number of inversions to make a digraph k-(arc-)strong"
-    authors:
-      - "J. Duron"
-      - "F. Havet"
-      - "F. Hörsch"
-      - "C. Rambaud"
-    id: "https://arxiv.org/abs/2303.11719"
-    type: paper
-    location: "J. Graph Theory 111(2) (2026), 31-62; https://doi.org/10.1002/jgt.23290"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Background source. Inversions that make a digraph k-strong or k-arc-strong, a different target from acyclicity. Recorded reading: full text OA PDF read (33 pp.). Cited in the companion paper; not formalized in Lean."
-  - title: "On tournament inversion"
-    authors:
-      - "R. Yuster"
-    id: "https://arxiv.org/abs/2312.01910"
-    type: paper
-    location: "J. Graph Theory 110(1) (2025), 82-91; https://doi.org/10.1002/jgt.23251"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Background source. Inversions of bounded size in tournaments, a variant of the unrestricted inversion number used here. Recorded reading: full text OA PDF read (16 pp.). Cited in the companion paper; not formalized in Lean."
-  - title: "Lettericity of graphs: an FPT algorithm and a bound on the size of obstructions"
-    authors:
-      - "Bogdan Alecu"
-      - "Mamadou Moustapha Kanté"
-      - "Vadim Lozin"
-      - "Viktor Zamaraev"
-    id: "https://arxiv.org/abs/2402.12559"
-    type: paper
-    location: "arXiv:2402.12559 (2024)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Background source. Bounds on the size of obstructions for graphs of bounded lettericity (Theorems 10 and 17). Recorded reading: full text (Theorem 10, p. 7, and Theorem 17, p. 15), in the logged prior-work search of December 26, 2026. Not cited in the companion paper; not formalized in Lean."
-  - title: "Problems from BCC30"
-    authors:
-      - "P. J. Cameron (ed.)"
-    id: "https://arxiv.org/abs/2409.07216"
-    type: paper
-    location: "arXiv:2409.07216 (2024)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Background source. Problem 30.2 concerns additivity of the inversion number of dijoins. Recorded reading: full text OA PDF read (Problem 30.2, p. 2; 18 pp.). Cited in the companion paper; not formalized in Lean."
-  - title: "Making an oriented graph acyclic using inversions of bounded or prescribed size"
-    authors:
-      - "J. Bang-Jensen"
-      - "F. Havet"
-      - "F. Hörsch"
-      - "C. Rambaud"
-      - "A. Reinald"
-      - "C. Silva"
-    id: "https://arxiv.org/abs/2511.22562"
-    type: paper
-    location: "arXiv:2511.22562 (2025)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Background source. Inversions of bounded or prescribed size, a variant of the unrestricted inversion number used here. Recorded reading: full text OA PDF read (38 pp.). Cited in the companion paper; not formalized in Lean."
   - title: "Triangular cutoff threshold for the inversion walk on tournaments and the state space of restricted inversions"
     authors:
       - "J. Ai"
@@ -220,42 +142,50 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source. An adapted compression algorithm for weight-restricted k-inversion on tournaments and a dynamic program for bounded treewidth, without a bound on m_k. Recorded reading: full text OA PDF read (Sec. 1-2 & Refs., Thm. 1-3; 22 pp.). Cited in the companion paper; not formalized in Lean."
-  - title: "The inversion number of a path-reversed tournament: Resolving a conjecture of Belkhechine, Bouaziz, Boudabbous, and Pouzet"
+  - title: "Making an oriented graph acyclic using inversions of bounded or prescribed size"
     authors:
-      - "Y. Mao"
-    id: "https://arxiv.org/abs/2607.13829"
+      - "J. Bang-Jensen"
+      - "F. Havet"
+      - "F. Hörsch"
+      - "C. Rambaud"
+      - "A. Reinald"
+      - "C. Silva"
+    id: "https://arxiv.org/abs/2511.22562"
     type: paper
-    location: "arXiv:2607.13829 (2026)"
+    location: "arXiv:2511.22562 (2025)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source. The inversion number of path-reversed tournaments. Recorded reading: full text OA PDF read (8 pp.). Cited in the companion paper; not formalized in Lean."
-  - title: "Inverting dependently random tournaments"
+    note: "Background source. Inversions of bounded or prescribed size, a variant of the unrestricted inversion number used here. Recorded reading: full text OA PDF read (38 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "On the failure of additivity of inversion numbers for dijoins"
     authors:
-      - "K. Williams"
-    id: "https://arxiv.org/abs/2610.30185"
+      - "N. Behague"
+      - "J. Cromwell"
+    id: "https://arxiv.org/abs/2610.13798"
     type: paper
-    location: "arXiv:2610.30185 (2026)"
+    location: "arXiv:2610.13798 (v2, 2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source. A probabilistic proof that the inversion number is not additive for dijoins of large random tournaments. Recorded reading: full text read (5 pp., Thm. 3). Cited in the companion paper; not formalized in Lean."
-  - title: "Inversions in tournaments"
+    note: "Background source. Failure of additivity of the inversion number for dijoins of large random factors. Recorded reading: full text OA PDF read (9 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Subgraph complementation and minimum rank"
     authors:
-      - "M. Pouzet"
-    id: "https://gaa.sciencesconf.org/data/pages/Pouzet.pdf"
+      - "C. Buchanan"
+      - "C. Purcell"
+      - "P. Rombach"
+    id: "https://arxiv.org/abs/2101.06180"
     type: paper
-    location: "Conference abstract dated 8 October 2018"
+    location: "Electron. J. Combin. 29(1) (2022), #P1.38; https://doi.org/10.37236/10383"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source. Asks for an explicit upper bound on the order of the obstructions. Recorded reading: full text read (1 p.). Cited in the companion paper; not formalized in Lean."
-  - title: "Linear automaton transformations"
+    note: "Background source. Finite F_2-complementation obstructions for undirected graphs, by forbidden induced subgraphs. Recorded reading: full text read (21 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Problems from BCC30"
     authors:
-      - "A. Nerode"
-    id: "https://doi.org/10.1090/S0002-9939-1958-0135681-9"
+      - "P. J. Cameron (ed.)"
+    id: "https://arxiv.org/abs/2409.07216"
     type: paper
-    location: "Proc. Amer. Math. Soc. 9(4) (1958), 541-544"
-    relationship: adapts
+    location: "arXiv:2409.07216 (2024)"
+    relationship: background
     author_endorsement: not-contacted
-    note: "Adapted in the written proof. The written proof of Lemma 13 and the external L_2 census minimize their automata by merging states that accept the same continuations, the equivalence for which the companion paper cites this work. The Lean goes its own way: for k = 1 InversionCriticalM3/K1Automaton.lean checks an explicit map onto a 32-state automaton and does not prove that automaton minimal, and it takes the L_2 census as a hypothesis. Recorded reading: full text read (4 pp., AMS Open Archive). The theorems of this work are not formalized in Lean."
+    note: "Background source. Problem 30.2 concerns additivity of the inversion number of dijoins. Recorded reading: full text OA PDF read (Problem 30.2, p. 2; 18 pp.). Cited in the companion paper; not formalized in Lean."
   - title: "On minimal rank over finite fields"
     authors:
       - "G. Ding"
@@ -266,11 +196,102 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source. Vertex bounds for forbidden induced subgraphs of F_2-minrank at most k in undirected graphs (Theorems 3.1 and 3.2). Recorded reading: full text read (5 pp., Diamond OA ELA). Cited in the companion paper; not formalized in Lean."
+  - title: "On the minimum number of inversions to make a digraph k-(arc-)strong"
+    authors:
+      - "J. Duron"
+      - "F. Havet"
+      - "F. Hörsch"
+      - "C. Rambaud"
+    id: "https://arxiv.org/abs/2303.11719"
+    type: paper
+    location: "J. Graph Theory 111(2) (2026), 31-62; https://doi.org/10.1002/jgt.23290"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Inversions that make a digraph k-strong or k-arc-strong, a different target from acyclicity. Recorded reading: full text OA PDF read (33 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Diameter of the inversion graph"
+    authors:
+      - "F. Havet"
+      - "F. Hörsch"
+      - "C. Rambaud"
+    id: "https://arxiv.org/abs/2405.04119"
+    type: paper
+    location: "arXiv:2405.04119 (2024)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. The diameter of the inversion graph. Recorded reading: full text OA PDF read (27 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "On the state complexity of closures and interiors of regular languages with subwords and superwords"
+    authors:
+      - "P. Karandikar"
+      - "M. Niewerth"
+      - "Ph. Schnoebelen"
+    id: "https://arxiv.org/abs/1406.0690"
+    type: paper
+    location: "Theoret. Comput. Sci. 610 (2016), 91-107; https://doi.org/10.1016/j.tcs.2015.09.028"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Adapted in the written proof. The written proof of Lemma 13 and the external L_2 census keep only the minimal members of each set of states, as the proof of Proposition 5.1 of this work does for interiors of languages. The Lean goes its own way: for k = 1 InversionCriticalM3/K1Automaton.lean checks a given 125-state automaton against L_1 with its own monotonicity lemma, and it takes the L_2 census as a hypothesis. Recorded reading: full text OA PDF read (28 pp.). The theorems of this work are not formalized in Lean."
+  - title: "The inversion number of a path-reversed tournament: Resolving a conjecture of Belkhechine, Bouaziz, Boudabbous, and Pouzet"
+    authors:
+      - "Y. Mao"
+    id: "https://arxiv.org/abs/2607.13829"
+    type: paper
+    location: "arXiv:2607.13829 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. The inversion number of path-reversed tournaments. Recorded reading: full text OA PDF read (8 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Linear automaton transformations"
+    authors:
+      - "A. Nerode"
+    id: "https://doi.org/10.1090/S0002-9939-1958-0135681-9"
+    type: paper
+    location: "Proc. Amer. Math. Soc. 9(4) (1958), 541-544"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Adapted in the written proof. The written proof of Lemma 13 and the external L_2 census minimize their automata by merging states that accept the same continuations, the equivalence for which the companion paper cites this work. The Lean goes its own way: for k = 1 InversionCriticalM3/K1Automaton.lean checks an explicit map onto a 32-state automaton and does not prove that automaton minimal, and it takes the L_2 census as a hypothesis. Recorded reading: full text read (4 pp., AMS Open Archive). The theorems of this work are not formalized in Lean."
+  - title: "Inversions in tournaments"
+    authors:
+      - "M. Pouzet"
+    id: "https://gaa.sciencesconf.org/data/pages/Pouzet.pdf"
+    type: paper
+    location: "Conference abstract dated 8 October 2018"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Asks for an explicit upper bound on the order of the obstructions. Recorded reading: full text read (1 p.). Cited in the companion paper; not formalized in Lean."
+  - title: "Inverting dependently random tournaments"
+    authors:
+      - "K. Williams"
+    id: "https://arxiv.org/abs/2610.30185"
+    type: paper
+    location: "arXiv:2610.30185 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. A probabilistic proof that the inversion number is not additive for dijoins of large random tournaments. Recorded reading: full text read (5 pp., Thm. 3). Cited in the companion paper; not formalized in Lean."
+  - title: "On tournament inversion"
+    authors:
+      - "R. Yuster"
+    id: "https://arxiv.org/abs/2312.01910"
+    type: paper
+    location: "J. Graph Theory 110(1) (2025), 82-91; https://doi.org/10.1002/jgt.23251"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Inversions of bounded size in tournaments, a variant of the unrestricted inversion number used here. Recorded reading: full text OA PDF read (16 pp.). Cited in the companion paper; not formalized in Lean."
+  - title: "Lettericity of graphs: an FPT algorithm and a bound on the size of obstructions"
+    authors:
+      - "Bogdan Alecu"
+      - "Mamadou Moustapha Kanté"
+      - "Vadim Lozin"
+      - "Viktor Zamaraev"
+    id: "https://arxiv.org/abs/2402.12559"
+    type: paper
+    location: "arXiv:2402.12559 (2024)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source. Bounds on the size of obstructions for graphs of bounded lettericity (Theorems 10 and 17). Recorded reading: full text (Theorem 10, p. 7, and Theorem 17, p. 15), in the logged prior-work search of December 26, 2026. Not cited in the companion paper; not formalized in Lean."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide and standard axioms only in Solution.lean and the audited InversionCriticalM3 library; Challenge.lean holds the statements with sorry placeholders by design). Proves 6 of 8 main results unconditionally in Lean and formalizes both L_2-census-dependent main results as explicit parameterized bridges."
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide and standard axioms only in Solution.lean and the audited InversionCriticalM3 library; Challenge.lean holds the statements with sorry placeholders by design). Proves 6 of 8 main results unconditionally in Lean and formalizes the other two as explicit parameterized bridges that assume a census bound CensusBound k b, supplied at (2, 9) by the external L_2 census."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -280,14 +301,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) together with a local kernel-level specification comparison recorded in InversionCriticalM3/receipt.json. The Palomar Comparator check of Solution.lean against Challenge.lean runs only after registry submission and has not yet been performed on this revision."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None for the 6 unconditional main results and the general census-bridge theorems; the concrete L_2 minimal-DFA census at k = 2 (CensusBound 2 9: 18,237 minimal DFA states, 161,956 minimal non-words) is passed explicitly as a theorem hypothesis rather than re-executed inside the Lean kernel."
 
